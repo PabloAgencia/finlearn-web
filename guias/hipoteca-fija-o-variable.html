@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hipoteca fija o variable: compara dos ofertas con números | FinLearn</title>
+<meta name="description" content="Calculadora de cuota de hipoteca y caso práctico: oferta fija 3,0% frente a variable Euríbor + 0,5%, vinculaciones y TAE.">
+<link rel="canonical" href="https://finlearn.pages.dev/guias/hipoteca-fija-o-variable.html">
+<meta property="og:title" content="Hipoteca fija o variable: compara dos ofertas con números">
+<meta property="og:description" content="Calculadora de cuota de hipoteca y caso práctico: oferta fija 3,0% frente a variable Euríbor + 0,5%, vinculaciones y TAE.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://finlearn.pages.dev/guias/hipoteca-fija-o-variable.html">
+<meta property="og:image" content="https://finlearn.pages.dev/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es mejor hipoteca fija o variable?","acceptedAnswer":{"@type":"Answer","text":"No hay una respuesta universal. La variable puede salir más barata si el Euríbor baja, pero la fija te da certeza. Lo importante es poder asumir la cuota si el Euríbor sube varios puntos."}},{"@type":"Question","name":"¿Qué es la FEIN?","acceptedAnswer":{"@type":"Answer","text":"La ficha europea de información normalizada: el documento oficial donde el banco detalla las condiciones de la oferta. Pide una a cada banco para compararlas con las mismas reglas."}}]}</script>
+<style>
+:root{--bg:#070b12;--card:#0f1625;--tx:#e8edf5;--tx2:#9aa7bd;--ac:#00e5a0;--bd:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--card:#fff;--tx:#0d1523;--tx2:#4a5a73;--ac:#008a62;--bd:rgba(0,0,0,.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.brand{font-weight:800;text-decoration:none;color:var(--ac)}.sub{color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:20px 0}
+.row{margin:12px 0}.row label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--tx2)}
+.row input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-size:2rem;font-weight:800;color:var(--ac)}.note{color:var(--tx2);font-size:.9rem}
+.cta{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:12px;background:var(--ac);color:#04110c;font-weight:800;text-decoration:none}
+.aviso{font-size:.8rem;color:var(--tx2);margin-top:32px;border-top:1px solid var(--bd);padding-top:12px}
+ul.lista{padding-left:0;list-style:none}ul.lista li{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://finlearn.pages.dev/">FinLearn</a> · <a href="https://finlearn.pages.dev/guias/">Guías</a>
+<h1>Hipoteca fija o variable: compara dos ofertas con números</h1>
+<p class="sub">Dos bancos, 180.000 € a 25 años. Una oferta fija y otra variable que parece más barata. Veamos qué pasa si el Euríbor sube.</p>
+<h2>Las dos ofertas</h2>
+<p>El banco A ofrece <strong>tipo fijo del 3,0%</strong>: cuota de 853,58 €. El banco B ofrece <strong>Euríbor + 0,5%</strong>. Supongamos un Euríbor del 3,2%: el tipo sería 3,7% y la cuota 920,54 €. Si el Euríbor bajase al 2,2%, la cuota caería a 825,76 €, por debajo de la fija. Es tentador.</p>
+<h2>Si el Euríbor sube 2 puntos</h2>
+<p>El tipo de B pasaría a 5,7% y la cuota a unos <strong>1.127 €</strong>, más de 200 € al mes sobre la cuota de partida. La fija no se mueve. Lo que compras con la fija no es un tipo más bajo, es certeza.</p>
+<h2>La pregunta clave</h2>
+<p>No es si el Euríbor subirá, sino si aguantarías la cuota si lo hace. Con un sueldo neto de 2.600 €, una cuota de 1.127 € es más del 43%.</p>
+<h2>Vinculaciones y TAE</h2>
+<p>Muchas ofertas bonificadas exigen domiciliar la nómina y contratar seguros. Pide la FEIN de cada banco, compara la <strong>TAE</strong> y suma el coste de los seguros. Si un seguro de 600 € al año te baja la cuota solo 37 € al mes (444 € al año), pierdes dinero salvo que ya lo quisieras.</p>
+<div class="card" id="calc" data-tipo="mortgage">
+<strong>Simula tu cuota de hipoteca</strong>
+<div class="row"><label for="capital"><span>Dinero que pides</span><span id="v-capital"></span></label><input type="range" id="capital" min="50000" max="500000" step="5000" value="180000" data-u="€"></div>
+<div class="row"><label for="anios"><span>Plazo</span><span id="v-anios"></span></label><input type="range" id="anios" min="5" max="40" step="1" value="25" data-u=" años"></div>
+<div class="row"><label for="tin"><span>Tipo de interés (TIN)</span><span id="v-tin"></span></label><input type="range" id="tin" min="0.5" max="8" step="0.1" value="3" data-u="%"></div>
+<div class="out" id="out"></div>
+<div class="note" id="note"></div>
+</div>
+<div class="card">
+<strong>Practica este caso con ejercicios y quizzes</strong>
+<p class="sub">En FinLearn lo trabajas paso a paso, gratis, con la rama «Casos reales».</p>
+<a class="cta" href="https://finlearn.pages.dev/">Abrir FinLearn</a>
+</div>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Es mejor hipoteca fija o variable?</h3>
+<p>No hay una respuesta universal. La variable puede salir más barata si el Euríbor baja, pero la fija te da certeza. Lo importante es poder asumir la cuota si el Euríbor sube varios puntos.</p>
+<h3>¿Qué es la FEIN?</h3>
+<p>La ficha europea de información normalizada: el documento oficial donde el banco detalla las condiciones de la oferta. Pide una a cada banco para compararlas con las mismas reglas.</p>
+<p class="aviso">Contenido educativo. Las cifras son ejemplos orientativos y no constituyen asesoramiento financiero ni fiscal. Cotizaciones, retenciones y tipos cambian: contrasta con una fuente oficial o un profesional antes de decidir.</p>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('calc'); if(!box) return;
+  var tipo=box.dataset.tipo;
+  function v(id){return parseFloat(document.getElementById(id).value)||0}
+  function eur(n){return Math.round(n).toLocaleString('es-ES')+' €'}
+  function fv(m,a,r){r=r/100/12;var n=a*12;return r>0?m*((Math.pow(1+r,n)-1)/r):m*n}
+  function upd(){
+    box.querySelectorAll('input[type=range]').forEach(function(i){
+      var s=document.getElementById('v-'+i.id); if(s) s.textContent=Number(i.value).toLocaleString('es-ES')+i.dataset.u;});
+    var out,note;
+    if(tipo==='pct'){var b=v('bruto'),ss=b*v('ss')/100,ir=b*v('irpf')/100;out=eur(b-ss-ir)+' netos';
+      note='Descuentas '+eur(ss)+' de Seguridad Social y '+eur(ir)+' de IRPF en cada paga.';}
+    else if(tipo==='fees'){var f=fv(v('aporte'),v('anios'),v('rent')-v('ter')),s0=fv(v('aporte'),v('anios'),v('rent'));
+      out=eur(f);note='Sin comisiones tendrías '+eur(s0)+'. Las comisiones te cuestan '+eur(s0-f)+'.';}
+    else{var P=v('capital'),r=v('tin')/100/12,n=v('anios')*12;var c=r>0?P*r/(1-Math.pow(1+r,-n)):(n?P/n:0);
+      out=eur(c)+' al mes';note='En total devolverías '+eur(c*n)+', de los que '+eur(c*n-P)+' son intereses.';}
+    document.getElementById('out').textContent=out;document.getElementById('note').textContent=note;
+  }
+  box.addEventListener('input',upd);upd();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comisiones de fondos: cuánto te cuestan de verdad | FinLearn</title>
+<meta name="description" content="Compara un fondo indexado con TER 0,2% y uno con TER 1,5%: calculadora de comisiones y cómo leer la ficha de un fondo en 5 minutos.">
+<link rel="canonical" href="https://finlearn.pages.dev/guias/comisiones-fondos-indexados.html">
+<meta property="og:title" content="Comisiones de fondos: cuánto te cuestan de verdad">
+<meta property="og:description" content="Compara un fondo indexado con TER 0,2% y uno con TER 1,5%: calculadora de comisiones y cómo leer la ficha de un fondo en 5 minutos.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://finlearn.pages.dev/guias/comisiones-fondos-indexados.html">
+<meta property="og:image" content="https://finlearn.pages.dev/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es el TER de un fondo?","acceptedAnswer":{"@type":"Answer","text":"Es la comisión anual total que cobra el fondo por gestionarlo. Se descuenta del valor del fondo cada año, sin que lo veas como un cargo aparte."}},{"@type":"Question","name":"¿Es mejor un fondo con gestor que uno indexado?","acceptedAnswer":{"@type":"Answer","text":"La rentabilidad pasada no garantiza nada, pero la comisión la pagas seguro. Compara siempre con el indexado equivalente y pide al asesor que explique por qué compensa pagar la diferencia."}}]}</script>
+<style>
+:root{--bg:#070b12;--card:#0f1625;--tx:#e8edf5;--tx2:#9aa7bd;--ac:#00e5a0;--bd:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--card:#fff;--tx:#0d1523;--tx2:#4a5a73;--ac:#008a62;--bd:rgba(0,0,0,.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.brand{font-weight:800;text-decoration:none;color:var(--ac)}.sub{color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:20px 0}
+.row{margin:12px 0}.row label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--tx2)}
+.row input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-size:2rem;font-weight:800;color:var(--ac)}.note{color:var(--tx2);font-size:.9rem}
+.cta{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:12px;background:var(--ac);color:#04110c;font-weight:800;text-decoration:none}
+.aviso{font-size:.8rem;color:var(--tx2);margin-top:32px;border-top:1px solid var(--bd);padding-top:12px}
+ul.lista{padding-left:0;list-style:none}ul.lista li{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://finlearn.pages.dev/">FinLearn</a> · <a href="https://finlearn.pages.dev/guias/">Guías</a>
+<h1>Comisiones de fondos: cuánto te cuestan de verdad</h1>
+<p class="sub">Una diferencia de 1,3 puntos parece poca cosa. Con ahorro mensual y 25 años de plazo, no lo es. Mídelo con tus números.</p>
+<h2>El caso</h2>
+<p>Dos fondos invierten en bolsa mundial y los dos rentan un 7% bruto anual de media. El fondo A (indexado) cobra un <strong>TER del 0,2%</strong> y el B (gestión activa de un banco) el <strong>1,5%</strong>. Aportando 200 € al mes durante 25 años, el A acumula unos <strong>156.979 €</strong> y el B unos <strong>128.407 €</strong>. La diferencia, unos 28.500 €.</p>
+<h2>Por qué pesa tanto</h2>
+<p>La comisión se cobra cada año sobre todo tu dinero, y ese dinero deja de generar interés compuesto. Es el mismo mecanismo que hace crecer los ahorros, pero a la contra.</p>
+<h2>La ficha de 5 minutos (KID)</h2>
+<p><strong>1. Comisión anual total (TER):</strong> en un indexado de bolsa mundial lo normal está entre 0,1% y 0,4%. Más del 1% pide una razón muy buena. <strong>2. Qué índice sigue:</strong> menos decisiones del gestor, menos coste y menos riesgo de error. <strong>3. Indicador de riesgo (1 a 7):</strong> la renta variable suele estar en 5 o 6; invierte solo lo que no necesitas en 5 años o más.</p>
+<div class="card" id="calc" data-tipo="fees">
+<strong>Cuánto te cuestan las comisiones</strong>
+<div class="row"><label for="aporte"><span>Aporto cada mes</span><span id="v-aporte"></span></label><input type="range" id="aporte" min="50" max="1000" step="50" value="200" data-u="€"></div>
+<div class="row"><label for="anios"><span>Durante</span><span id="v-anios"></span></label><input type="range" id="anios" min="5" max="40" step="1" value="25" data-u=" años"></div>
+<div class="row"><label for="rent"><span>Rentabilidad bruta</span><span id="v-rent"></span></label><input type="range" id="rent" min="1" max="12" step="0.5" value="7" data-u="%"></div>
+<div class="row"><label for="ter"><span>Comisión anual (TER)</span><span id="v-ter"></span></label><input type="range" id="ter" min="0" max="3" step="0.1" value="1.5" data-u="%"></div>
+<div class="out" id="out"></div>
+<div class="note" id="note"></div>
+</div>
+<div class="card">
+<strong>Practica este caso con ejercicios y quizzes</strong>
+<p class="sub">En FinLearn lo trabajas paso a paso, gratis, con la rama «Casos reales».</p>
+<a class="cta" href="https://finlearn.pages.dev/">Abrir FinLearn</a>
+</div>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Qué es el TER de un fondo?</h3>
+<p>Es la comisión anual total que cobra el fondo por gestionarlo. Se descuenta del valor del fondo cada año, sin que lo veas como un cargo aparte.</p>
+<h3>¿Es mejor un fondo con gestor que uno indexado?</h3>
+<p>La rentabilidad pasada no garantiza nada, pero la comisión la pagas seguro. Compara siempre con el indexado equivalente y pide al asesor que explique por qué compensa pagar la diferencia.</p>
+<p class="aviso">Contenido educativo. Las cifras son ejemplos orientativos y no constituyen asesoramiento financiero ni fiscal. Cotizaciones, retenciones y tipos cambian: contrasta con una fuente oficial o un profesional antes de decidir.</p>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('calc'); if(!box) return;
+  var tipo=box.dataset.tipo;
+  function v(id){return parseFloat(document.getElementById(id).value)||0}
+  function eur(n){return Math.round(n).toLocaleString('es-ES')+' €'}
+  function fv(m,a,r){r=r/100/12;var n=a*12;return r>0?m*((Math.pow(1+r,n)-1)/r):m*n}
+  function upd(){
+    box.querySelectorAll('input[type=range]').forEach(function(i){
+      var s=document.getElementById('v-'+i.id); if(s) s.textContent=Number(i.value).toLocaleString('es-ES')+i.dataset.u;});
+    var out,note;
+    if(tipo==='pct'){var b=v('bruto'),ss=b*v('ss')/100,ir=b*v('irpf')/100;out=eur(b-ss-ir)+' netos';
+      note='Descuentas '+eur(ss)+' de Seguridad Social y '+eur(ir)+' de IRPF en cada paga.';}
+    else if(tipo==='fees'){var f=fv(v('aporte'),v('anios'),v('rent')-v('ter')),s0=fv(v('aporte'),v('anios'),v('rent'));
+      out=eur(f);note='Sin comisiones tendrías '+eur(s0)+'. Las comisiones te cuestan '+eur(s0-f)+'.';}
+    else{var P=v('capital'),r=v('tin')/100/12,n=v('anios')*12;var c=r>0?P*r/(1-Math.pow(1+r,-n)):(n?P/n:0);
+      out=eur(c)+' al mes';note='En total devolverías '+eur(c*n)+', de los que '+eur(c*n-P)+' son intereses.';}
+    document.getElementById('out').textContent=out;document.getElementById('note').textContent=note;
+  }
+  box.addEventListener('input',upd);upd();
+})();</script>
+</body>
+</html>

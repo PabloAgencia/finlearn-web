@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sueldo bruto a neto: cuánto cobras de verdad | FinLearn</title>
+<meta name="description" content="Calcula cuánto te llega al banco de un sueldo bruto en España: Seguridad Social, retención de IRPF y pagas extra, con un caso paso a paso.">
+<link rel="canonical" href="https://finlearn.pages.dev/guias/sueldo-bruto-a-neto.html">
+<meta property="og:title" content="Sueldo bruto a neto: cuánto cobras de verdad">
+<meta property="og:description" content="Calcula cuánto te llega al banco de un sueldo bruto en España: Seguridad Social, retención de IRPF y pagas extra, con un caso paso a paso.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://finlearn.pages.dev/guias/sueldo-bruto-a-neto.html">
+<meta property="og:image" content="https://finlearn.pages.dev/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto se queda Hacienda de un sueldo de 28.000 € brutos?","acceptedAnswer":{"@type":"Answer","text":"Depende de tu situación familiar, pero en un caso sin hijos la retención ronda el 12%, a lo que se suma el 6,5% aproximado de Seguridad Social. Es una estimación orientativa, no un cálculo oficial."}},{"@type":"Question","name":"¿La retención de IRPF es el impuesto final?","acceptedAnswer":{"@type":"Answer","text":"No. Es un adelanto. El impuesto real se calcula en la declaración de la renta y puede salirte a devolver o a pagar."}}]}</script>
+<style>
+:root{--bg:#070b12;--card:#0f1625;--tx:#e8edf5;--tx2:#9aa7bd;--ac:#00e5a0;--bd:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--card:#fff;--tx:#0d1523;--tx2:#4a5a73;--ac:#008a62;--bd:rgba(0,0,0,.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.brand{font-weight:800;text-decoration:none;color:var(--ac)}.sub{color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:20px 0}
+.row{margin:12px 0}.row label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--tx2)}
+.row input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-size:2rem;font-weight:800;color:var(--ac)}.note{color:var(--tx2);font-size:.9rem}
+.cta{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:12px;background:var(--ac);color:#04110c;font-weight:800;text-decoration:none}
+.aviso{font-size:.8rem;color:var(--tx2);margin-top:32px;border-top:1px solid var(--bd);padding-top:12px}
+ul.lista{padding-left:0;list-style:none}ul.lista li{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://finlearn.pages.dev/">FinLearn</a> · <a href="https://finlearn.pages.dev/guias/">Guías</a>
+<h1>De sueldo bruto a neto: cuánto cobras de verdad</h1>
+<p class="sub">Un contrato de 28.000 € brutos al año no son 28.000 € en tu cuenta. Veamos el recorrido completo con un caso real, y calcula el tuyo.</p>
+<h2>Primero, ¿12 pagas o 14?</h2>
+<p>Con 28.000 € brutos en 14 pagas, cada paga bruta es 28.000 ÷ 14 = <strong>2.000 €</strong>. Si te prorratean las extras en 12 pagas serían 2.333 € al mes, pero el total anual es el mismo. Muchas personas comparan dos ofertas sin mirar esto.</p>
+<h2>Seguridad Social del trabajador</h2>
+<p>Se descuenta un porcentaje del bruto, alrededor del <strong>6,5%</strong>. Sobre 2.000 € son 130 €. Es lo que cotizas para tu pensión, el paro y la baja por enfermedad.</p>
+<h2>Retención de IRPF</h2>
+<p>Es un adelanto de tu impuesto sobre la renta. Para este sueldo ronda el <strong>12%</strong>, aunque depende de tu situación familiar. Sobre 2.000 € son 240 €. Es un adelanto: en la declaración de la renta se ajusta y puede salirte a devolver o a pagar.</p>
+<h2>El resultado</h2>
+<p>2.000 − 130 − 240 = <strong>1.630 € netos por paga</strong>, es decir, 22.820 € al año con 14 pagas. Presupuesta siempre con el neto, no con el bruto.</p>
+<h2>Lo que cuesta a la empresa</h2>
+<p>Además de tu bruto, la empresa paga su propia Seguridad Social (en torno a un 30% extra). Por eso una subida de 1.000 € brutos le cuesta más de 1.300 € a la empresa y a ti te llegan unos 800 € o menos.</p>
+<div class="card" id="calc" data-tipo="pct">
+<strong>Calcula lo que te quitan de una paga</strong>
+<div class="row"><label for="bruto"><span>Mi paga bruta</span><span id="v-bruto"></span></label><input type="range" id="bruto" min="800" max="6000" step="50" value="2000" data-u="€"></div>
+<div class="row"><label for="ss"><span>Seguridad Social</span><span id="v-ss"></span></label><input type="range" id="ss" min="3" max="10" step="0.1" value="6.5" data-u="%"></div>
+<div class="row"><label for="irpf"><span>Retención IRPF</span><span id="v-irpf"></span></label><input type="range" id="irpf" min="1" max="35" step="0.5" value="12" data-u="%"></div>
+<div class="out" id="out"></div>
+<div class="note" id="note"></div>
+</div>
+<div class="card">
+<strong>Practica este caso con ejercicios y quizzes</strong>
+<p class="sub">En FinLearn lo trabajas paso a paso, gratis, con la rama «Casos reales».</p>
+<a class="cta" href="https://finlearn.pages.dev/">Abrir FinLearn</a>
+</div>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Cuánto se queda Hacienda de un sueldo de 28.000 € brutos?</h3>
+<p>Depende de tu situación familiar, pero en un caso sin hijos la retención ronda el 12%, a lo que se suma el 6,5% aproximado de Seguridad Social. Es una estimación orientativa, no un cálculo oficial.</p>
+<h3>¿La retención de IRPF es el impuesto final?</h3>
+<p>No. Es un adelanto. El impuesto real se calcula en la declaración de la renta y puede salirte a devolver o a pagar.</p>
+<p class="aviso">Contenido educativo. Las cifras son ejemplos orientativos y no constituyen asesoramiento financiero ni fiscal. Cotizaciones, retenciones y tipos cambian: contrasta con una fuente oficial o un profesional antes de decidir.</p>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('calc'); if(!box) return;
+  var tipo=box.dataset.tipo;
+  function v(id){return parseFloat(document.getElementById(id).value)||0}
+  function eur(n){return Math.round(n).toLocaleString('es-ES')+' €'}
+  function fv(m,a,r){r=r/100/12;var n=a*12;return r>0?m*((Math.pow(1+r,n)-1)/r):m*n}
+  function upd(){
+    box.querySelectorAll('input[type=range]').forEach(function(i){
+      var s=document.getElementById('v-'+i.id); if(s) s.textContent=Number(i.value).toLocaleString('es-ES')+i.dataset.u;});
+    var out,note;
+    if(tipo==='pct'){var b=v('bruto'),ss=b*v('ss')/100,ir=b*v('irpf')/100;out=eur(b-ss-ir)+' netos';
+      note='Descuentas '+eur(ss)+' de Seguridad Social y '+eur(ir)+' de IRPF en cada paga.';}
+    else if(tipo==='fees'){var f=fv(v('aporte'),v('anios'),v('rent')-v('ter')),s0=fv(v('aporte'),v('anios'),v('rent'));
+      out=eur(f);note='Sin comisiones tendrías '+eur(s0)+'. Las comisiones te cuestan '+eur(s0-f)+'.';}
+    else{var P=v('capital'),r=v('tin')/100/12,n=v('anios')*12;var c=r>0?P*r/(1-Math.pow(1+r,-n)):(n?P/n:0);
+      out=eur(c)+' al mes';note='En total devolverías '+eur(c*n)+', de los que '+eur(c*n-P)+' son intereses.';}
+    document.getElementById('out').textContent=out;document.getElementById('note').textContent=note;
+  }
+  box.addEventListener('input',upd);upd();
+})();</script>
+</body>
+</html>

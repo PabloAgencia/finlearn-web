@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Me han ingresado dinero extra: en qué orden usarlo | FinLearn</title>
+<meta name="description" content="Colchón, deuda cara o invertir: el orden correcto para repartir una paga extra o un ahorro inesperado, con un caso de 5.000 €.">
+<link rel="canonical" href="https://finlearn.pages.dev/guias/dinero-extra-por-donde-empezar.html">
+<meta property="og:title" content="Me han ingresado dinero extra: en qué orden usarlo">
+<meta property="og:description" content="Colchón, deuda cara o invertir: el orden correcto para repartir una paga extra o un ahorro inesperado, con un caso de 5.000 €.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://finlearn.pages.dev/guias/dinero-extra-por-donde-empezar.html">
+<meta property="og:image" content="https://finlearn.pages.dev/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es mejor pagar deudas o invertir?","acceptedAnswer":{"@type":"Answer","text":"Si la deuda tiene un interés alto (por encima de lo que esperas ganar invirtiendo), pagarla primero es una rentabilidad segura. Con deudas baratas puede tener sentido invertir antes."}},{"@type":"Question","name":"¿Cuántos meses de gastos debo tener ahorrados?","acceptedAnswer":{"@type":"Answer","text":"Lo habitual es entre 3 y 6 meses de gastos en un fondo de emergencia líquido, antes de invertir con tranquilidad."}}]}</script>
+<style>
+:root{--bg:#070b12;--card:#0f1625;--tx:#e8edf5;--tx2:#9aa7bd;--ac:#00e5a0;--bd:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--card:#fff;--tx:#0d1523;--tx2:#4a5a73;--ac:#008a62;--bd:rgba(0,0,0,.12)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--ac)}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}h2{font-size:1.25rem;margin:1.6em 0 .4em}
+.brand{font-weight:800;text-decoration:none;color:var(--ac)}.sub{color:var(--tx2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:20px 0}
+.row{margin:12px 0}.row label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--tx2)}
+.row input[type=range]{width:100%;accent-color:var(--ac)}
+.out{font-size:2rem;font-weight:800;color:var(--ac)}.note{color:var(--tx2);font-size:.9rem}
+.cta{display:inline-block;margin-top:8px;padding:12px 20px;border-radius:12px;background:var(--ac);color:#04110c;font-weight:800;text-decoration:none}
+.aviso{font-size:.8rem;color:var(--tx2);margin-top:32px;border-top:1px solid var(--bd);padding-top:12px}
+ul.lista{padding-left:0;list-style:none}ul.lista li{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="https://finlearn.pages.dev/">FinLearn</a> · <a href="https://finlearn.pages.dev/guias/">Guías</a>
+<h1>Dinero extra: en qué orden usarlo</h1>
+<p class="sub">Una bonificación de 5.000 €, una tarjeta al 18% y unos pocos ahorros. Un amigo dice que inviertas todo y otro que te vayas de viaje. Hay un orden mejor.</p>
+<h2>El caso</h2>
+<p>Sofía tiene 1.500 € ahorrados, gastos de 1.200 € al mes y 3.000 € en una tarjeta al 18% anual. Recibe 5.000 €.</p>
+<h2>La escalera</h2>
+<p><strong>1. Colchón mínimo:</strong> un mes de gastos. <strong>2. Deuda cara:</strong> la tarjeta le cuesta unos 540 € al año en intereses (3.000 × 18%). Pagarla equivale a ganar un 18% sin riesgo. <strong>3. Colchón completo:</strong> de 3 a 6 meses de gastos. <strong>4. Invertir</strong> a largo plazo.</p>
+<h2>El reparto</h2>
+<p>3.000 € para la tarjeta, 1.500 € para ampliar el colchón (3.000 € en total, 2,5 meses de gastos) y 500 € para un capricho sin culpa o para invertir.</p>
+<h2>¿Y si la deuda es barata?</h2>
+<p>Con un préstamo al 3% la prioridad baja: pagarlo antes solo «rinde» un 3%. Se compara el tipo de la deuda con lo que esperas ganar invirtiendo.</p>
+<div class="card" id="calc" data-tipo="fees">
+<strong>Y cuando llegues a invertir: cuánto crecería</strong>
+<div class="row"><label for="aporte"><span>Aporto cada mes</span><span id="v-aporte"></span></label><input type="range" id="aporte" min="50" max="1000" step="50" value="200" data-u="€"></div>
+<div class="row"><label for="anios"><span>Durante</span><span id="v-anios"></span></label><input type="range" id="anios" min="5" max="40" step="1" value="25" data-u=" años"></div>
+<div class="row"><label for="rent"><span>Rentabilidad bruta</span><span id="v-rent"></span></label><input type="range" id="rent" min="1" max="12" step="0.5" value="7" data-u="%"></div>
+<div class="row"><label for="ter"><span>Comisión anual (TER)</span><span id="v-ter"></span></label><input type="range" id="ter" min="0" max="3" step="0.1" value="0.2" data-u="%"></div>
+<div class="out" id="out"></div>
+<div class="note" id="note"></div>
+</div>
+<div class="card">
+<strong>Practica este caso con ejercicios y quizzes</strong>
+<p class="sub">En FinLearn lo trabajas paso a paso, gratis, con la rama «Casos reales».</p>
+<a class="cta" href="https://finlearn.pages.dev/">Abrir FinLearn</a>
+</div>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Es mejor pagar deudas o invertir?</h3>
+<p>Si la deuda tiene un interés alto (por encima de lo que esperas ganar invirtiendo), pagarla primero es una rentabilidad segura. Con deudas baratas puede tener sentido invertir antes.</p>
+<h3>¿Cuántos meses de gastos debo tener ahorrados?</h3>
+<p>Lo habitual es entre 3 y 6 meses de gastos en un fondo de emergencia líquido, antes de invertir con tranquilidad.</p>
+<p class="aviso">Contenido educativo. Las cifras son ejemplos orientativos y no constituyen asesoramiento financiero ni fiscal. Cotizaciones, retenciones y tipos cambian: contrasta con una fuente oficial o un profesional antes de decidir.</p>
+</main>
+<script>
+(function(){
+  var box=document.getElementById('calc'); if(!box) return;
+  var tipo=box.dataset.tipo;
+  function v(id){return parseFloat(document.getElementById(id).value)||0}
+  function eur(n){return Math.round(n).toLocaleString('es-ES')+' €'}
+  function fv(m,a,r){r=r/100/12;var n=a*12;return r>0?m*((Math.pow(1+r,n)-1)/r):m*n}
+  function upd(){
+    box.querySelectorAll('input[type=range]').forEach(function(i){
+      var s=document.getElementById('v-'+i.id); if(s) s.textContent=Number(i.value).toLocaleString('es-ES')+i.dataset.u;});
+    var out,note;
+    if(tipo==='pct'){var b=v('bruto'),ss=b*v('ss')/100,ir=b*v('irpf')/100;out=eur(b-ss-ir)+' netos';
+      note='Descuentas '+eur(ss)+' de Seguridad Social y '+eur(ir)+' de IRPF en cada paga.';}
+    else if(tipo==='fees'){var f=fv(v('aporte'),v('anios'),v('rent')-v('ter')),s0=fv(v('aporte'),v('anios'),v('rent'));
+      out=eur(f);note='Sin comisiones tendrías '+eur(s0)+'. Las comisiones te cuestan '+eur(s0-f)+'.';}
+    else{var P=v('capital'),r=v('tin')/100/12,n=v('anios')*12;var c=r>0?P*r/(1-Math.pow(1+r,-n)):(n?P/n:0);
+      out=eur(c)+' al mes';note='En total devolverías '+eur(c*n)+', de los que '+eur(c*n-P)+' son intereses.';}
+    document.getElementById('out').textContent=out;document.getElementById('note').textContent=note;
+  }
+  box.addEventListener('input',upd);upd();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,2920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://finlearn-api.ia-pablo-agencia.workers.dev https://fonts.googleapis.com https://fonts.gstatic.com https://static.cloudflareinsights.com https://qurxeuqoprcjstipvfcb.supabase.co wss://qurxeuqoprcjstipvfcb.supabase.co https://cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com https://api.anthropic.com https://api.deepseek.com https://api.openai.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FinLearn — Finanzas personales para España, jugando</title>
+
+<!-- ══ PWA META TAGS ══ -->
+<meta name="theme-color" content="#060810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FinLearn">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="FinLearn">
+<meta name="description" content="Aprende finanzas personales pensadas para España: nómina e IRPF, autónomos, hipotecas y euríbor, fondos indexados. Lecciones cortas, casos reales y simuladores gratis.">
+<meta name="format-detection" content="telephone=no">
+<!-- Open Graph (mejora compartición) -->
+<meta property="og:title" content="FinLearn — Finanzas personales para España">
+<meta property="og:description" content="Finanzas personales para España: IRPF, autónomos, hipotecas, euríbor e inversión. Casos reales, simuladores y retos diarios, gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finlearn.pages.dev">
+<link rel="canonical" href="https://finlearn.pages.dev/">
+<meta property="og:image" content="https://finlearn.pages.dev/promo/og-finlearn.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="FinLearn, finanzas para España sin aburrirte: calculadoras y lecciones de 1 a 3 minutos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FinLearn — Finanzas personales para España">
+<meta name="twitter:description" content="Aprende finanzas personales en 1 minuto al día">
+<meta name="twitter:image" content="https://finlearn.pages.dev/promo/og-finlearn.jpg">
+<!-- Analítica: Cloudflare Web Analytics. Sin cookies, sin huella digital y sin
+     datos personales. Gratis, y el panel está donde ya vive la app:
+     Cloudflare → Analytics → Análisis web.
+     Antes aquí había un script de Plausible sin ninguna cuenta detrás: hacía una
+     petición por visita y los datos no llegaban a ningún sitio consultable. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "6e17c11a387a4567aba13a25eb79ff17"}'></script>
+<!-- Apple touch icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<!-- Manifest PWA (Android + Desktop install) -->
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<!-- PWA: Service Worker registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { scope: './' })
+        .then(reg => {
+          console.log('[SW] Registered, scope:', reg.scope);
+          if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (nw) {
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  console.log('[SW] Nueva versión instalada — activando');
+                  nw.postMessage({ type: 'SKIP_WAITING' });
+                }
+              });
+            }
+          });
+          reg.update();
+        })
+        .catch(e => console.warn('[SW] Registration failed:', e));
+
+      let _swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (_swRefreshing) return;
+        _swRefreshing = true;
+        window.location.reload();
+      });
+    });
+  }
+</script>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Nuestros estilos -->
+<link rel="stylesheet" href="app.css?v=2.6.0">
+<link rel="stylesheet" href="appB.css?v=2.3.1">
+<link rel="stylesheet" href="appC.css?v=2.3.0">
+<link rel="stylesheet" href="appD.css?v=2.4.0">
+<link rel="stylesheet" href="app2.css?v=2.5.0">
+<link rel="stylesheet" href="app2B.css?v=2.3.1">
+<link rel="stylesheet" href="app2C.css?v=2.4.0">
+<link rel="stylesheet" href="app2D.css?v=2.3.0">
+<link rel="stylesheet" href="app-extra.css?v=2.23.0">
+<link rel="stylesheet" href="app-vistosidad.css?v=1.5.0">
+</head>
+<body>
+
+<!-- ══ AMBIENT LAYERS — Aurora · Scanlines · Vignette ══════════
+     position:fixed, pointer-events:none — visibles en TODAS las pantallas
+═══════════════════════════════════════════════════════════════ -->
+<div id="aurora-layer" aria-hidden="true">
+  <div class="aurora-blob aurora-blob-a"></div>
+  <div class="aurora-blob aurora-blob-b"></div>
+  <div class="aurora-blob aurora-blob-c"></div>
+  <div class="aurora-blob aurora-blob-d"></div>
+</div>
+<div id="scanlines-layer" aria-hidden="true"></div>
+<div id="vignette-layer"  aria-hidden="true"></div>
+
+<!-- ══ SPLASH SCREEN ══════════════════════════════════════════ -->
+<div id="app-splash" class="app-splash" onclick="_hideSplash()">
+  <div class="splash-inner">
+    <div class="splash-logo-wrap">
+      <div class="splash-orb"></div>
+      <div class="splash-icon">📈</div>
+    </div>
+    <div class="splash-name">FinLearn</div>
+    <div class="splash-tagline">Tu libertad financiera empieza aquí</div>
+    <div class="splash-bar-wrap">
+      <div class="splash-bar" id="splash-bar"></div>
+    </div>
+    <div class="splash-hint" id="splash-hint">Cargando tu universo financiero…</div>
+  </div>
+  <div id="splash-reset-btn" onclick="event.stopPropagation();(async()=>{const regs=await navigator.serviceWorker.getRegistrations();for(const r of regs)await r.unregister();location.reload();})()" style="display:none;position:absolute;bottom:32px;font-size:11px;color:rgba(255,255,255,.35);cursor:pointer;padding:8px 16px;border:1px solid rgba(255,255,255,.1);border-radius:20px;">Toca aquí si la app no carga</div>
+</div>
+<script>setTimeout(function(){var b=document.getElementById('splash-reset-btn');if(b)b.style.display='block';},6000);</script>
+
+<div id="app">
+  <div id="screens">
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN: ONBOARDING
+    ══════════════════════════════════════ -->
+    <div class="screen active" id="s-onboard">
+      <div class="ob-wrap">
+        <!-- bg elements -->
+        <div class="bg-orb" style="width:400px;height:400px;background:var(--accent2);top:-100px;right:-100px;"></div>
+        <div class="bg-orb" style="width:300px;height:300px;background:var(--accent4);bottom:-50px;left:-80px;"></div>
+        <div class="bg-grid"></div>
+        <div class="noise-overlay"></div>
+        <div class="particle-container" id="ob-particles"></div>
+
+        <!-- STEP 1: Goal -->
+        <div class="ob-step active" id="ob-s1">
+          <div class="ob-logo">FinLearn</div>
+          <div class="ob-dots">
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-emoji">🎯</div>
+          <div class="ob-title">¿Cuál es tu objetivo financiero?</div>
+          <div class="ob-sub">Personalizamos tu plan de aprendizaje para que llegues antes a donde quieres ir.</div>
+          <div class="goal-grid goal-grid-3">
+            <div class="goal-card" onclick="selectGoal('freedom','🏝️ Libertad financiera')" id="g-freedom">
+              <div class="goal-icon">🏝️</div>
+              <div class="goal-name">Libertad financiera</div>
+              <div class="goal-desc">Vivir de mis inversiones</div>
+            </div>
+            <div class="goal-card" onclick="selectGoal('debt','💪 Eliminar deudas')" id="g-debt">
+              <div class="goal-icon">💪</div>
+              <div class="goal-name">Eliminar deudas</div>
+              <div class="goal-desc">Salir de lo que me frena</div>
+            </div>
+            <div class="goal-card" onclick="selectGoal('house','🏠 Comprar vivienda')" id="g-house">
+              <div class="goal-icon">🏠</div>
+              <div class="goal-name">Comprar vivienda</div>
+              <div class="goal-desc">Ahorrar para la entrada</div>
+            </div>
+            <div class="goal-card" onclick="selectGoal('retire','🌅 Jubilación')" id="g-retire">
+              <div class="goal-icon">🌅</div>
+              <div class="goal-name">Jubilación</div>
+              <div class="goal-desc">Construir un plan de pensiones</div>
+            </div>
+            <div class="goal-card" onclick="selectGoal('invest','📈 Empezar a invertir')" id="g-invest">
+              <div class="goal-icon">📈</div>
+              <div class="goal-name">Invertir</div>
+              <div class="goal-desc">Hacer trabajar mi dinero</div>
+            </div>
+            <div class="goal-card" onclick="selectGoal('emergency','🛡️ Fondo de emergencia')" id="g-emergency">
+              <div class="goal-icon">🛡️</div>
+              <div class="goal-name">Emergencias</div>
+              <div class="goal-desc">Un colchón de 3-6 meses</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="ob-s1-btn" onclick="if(!document.querySelector('.goal-card.selected')){if(typeof toast==='function')toast('⚠️ Elige un objetivo','Selecciona una de las opciones para continuar','t-warn');return;}obNext(2)" style="opacity:.4;cursor:not-allowed;">
+            Continuar →
+          </button>
+          <p class="ob-legal-note">Al continuar aceptas nuestros <a href="privacy.html" target="_blank">Términos de uso y Política de privacidad</a>. Tus datos se guardan en tu dispositivo y, si creas una cuenta, se sincronizan de forma segura en la nube.</p>
+        </div>
+
+        <!-- STEP 2: Name + Avatar -->
+        <div class="ob-step" id="ob-s2">
+          <div class="ob-logo">FinLearn</div>
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-emoji ob-sel-av" id="ob-sel-av"><img src="icons/Sprites/novato.png?v=2" alt="Novato"></div>
+          <div class="ob-title">¿Cómo te llamamos?</div>
+          <div class="ob-sub">Elige tu avatar y escribe tu nombre. Puedes cambiarlo desde tu perfil cuando quieras.</div>
+          <div class="av-grid">
+            <div class="av-opt sel" onclick="pickAvatar('🌱','Novato')" data-av="🌱"><img class="av-sprite" data-sprite="novato" src="icons/Sprites/novato.png?v=2" alt=""><span class="av-nm">Novato</span></div>
+            <div class="av-opt" onclick="pickAvatar('🦊','Estratega')" data-av="🦊"><img class="av-sprite" data-sprite="estratega" src="icons/Sprites/estratega.png?v=2" alt=""><span class="av-nm">Estratega</span></div>
+            <div class="av-opt" onclick="pickAvatar('🦅','Visionario')" data-av="🦅"><img class="av-sprite" data-sprite="visionario" src="icons/Sprites/visionario.png?v=2" alt=""><span class="av-nm">Visionario</span></div>
+            <div class="av-opt" onclick="pickAvatar('💎','Cristal')" data-av="💎"><img class="av-sprite" data-sprite="cristal" src="icons/Sprites/cristal.png?v=2" alt=""><span class="av-nm">Cristal</span></div>
+            <div class="av-opt" onclick="pickAvatar('🔥','Llama')" data-av="🔥"><img class="av-sprite" data-sprite="llama" src="icons/Sprites/llama.png?v=2" alt=""><span class="av-nm">Llama</span></div>
+            <div class="av-opt" onclick="pickAvatar('🚀','Cohete')" data-av="🚀"><img class="av-sprite" data-sprite="cohete" src="icons/Sprites/cohete.png?v=2" alt=""><span class="av-nm">Cohete</span></div>
+            <div class="av-opt" onclick="pickAvatar('⚡','Rayo')" data-av="⚡"><img class="av-sprite" data-sprite="rayo" src="icons/Sprites/rayo.png?v=2" alt=""><span class="av-nm">Rayo</span></div>
+            <div class="av-opt" onclick="pickAvatar('🐉','Dragón')" data-av="🐉"><img class="av-sprite" data-sprite="dragon" src="icons/Sprites/dragon.png?v=2" alt=""><span class="av-nm">Dragón</span></div>
+          </div>
+          <input class="ob-input" type="text" placeholder="Tu nombre o apodo..." id="ob-name-input" maxlength="20" oninput="validateObs2()">
+          <button class="btn btn-primary btn-block" id="ob-s2-btn" onclick="if(document.getElementById('ob-name-input').value.trim().length&lt;2){if(typeof toast==='function')toast('⚠️ Escribe tu nombre','Necesitamos al menos 2 caracteres para continuar','t-warn');return;}if(typeof _obShowProfile==='function')_obShowProfile();obNext(5)" style="opacity:.4;cursor:not-allowed;">Siguiente →</button>
+        </div>
+
+        <!-- STEP 3: Mini-quiz de nivel financiero -->
+        <div class="ob-step" id="ob-s3">
+          <div class="ob-logo">FinLearn</div>
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-emoji">🧠</div>
+          <div class="ob-title">Test rápido de nivel</div>
+          <div class="ob-sub">3 preguntas para personalizar tu ruta. Sin trampa — todas las respuestas son válidas.</div>
+          <div id="ob-quiz-wrap" style="margin-top:16px;">
+            <!-- Renderizado por _obQuizInit() -->
+          </div>
+        </div>
+
+        <!-- STEP 4: Tiempo disponible (auto-avanza al seleccionar) -->
+        <div class="ob-step" id="ob-s4">
+          <div class="ob-logo">FinLearn</div>
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+            <div class="ob-dot"></div>
+          </div>
+          <div class="ob-emoji">⏱️</div>
+          <div class="ob-title">¿Cuánto tiempo tienes al día?</div>
+          <div class="ob-sub">Adaptamos el ritmo para que no sea una carga.</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+            <div class="ob-time-card" onclick="_obTimeSelect(5,this)">
+              <span class="ob-tc-icon">⚡</span>
+              <div>
+                <div class="ob-tc-title">5 minutos</div>
+                <div class="ob-tc-sub">Sesiones ultrarrápidas entre reuniones</div>
+              </div>
+            </div>
+            <div class="ob-time-card" onclick="_obTimeSelect(15,this)">
+              <span class="ob-tc-icon">🎯</span>
+              <div>
+                <div class="ob-tc-title">15 minutos</div>
+                <div class="ob-tc-sub">El ritmo ideal para aprender sin agobio</div>
+              </div>
+            </div>
+            <div class="ob-time-card" onclick="_obTimeSelect(30,this)">
+              <span class="ob-tc-icon">🔥</span>
+              <div>
+                <div class="ob-tc-title">30 minutos o más</div>
+                <div class="ob-tc-sub">Modo intensivo — quiero avanzar rápido</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Perfil resultado + CTA -->
+        <div class="ob-step" id="ob-s5">
+          <div class="ob-logo">FinLearn</div>
+          <div class="ob-dots">
+            <div class="ob-dot"></div>
+            <div class="ob-dot"></div>
+            <div class="ob-dot active"></div>
+          </div>
+          <div id="ob-profile-reveal">
+            <!-- rellenado por _obShowProfile() -->
+          </div>
+          <div class="ob-perks">
+            <div class="ob-perk-row">✓ Ruta de aprendizaje personalizada</div>
+            <div class="ob-perk-row">✓ +200 XP de bienvenida</div>
+            <div class="ob-perk-row">✓ Retos adaptados a tu nivel</div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="finishOnboarding()" style="margin-top:20px;font-size:17px;padding:16px;">
+            🚀 Empezar FinLearn
+          </button>
+          <p class="ob-legal-note">Tus datos se guardan en tu dispositivo y, si creas una cuenta, se sincronizan de forma segura en la nube.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: HOME
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-home">
+
+      <!-- ── TOP NAV ───────────────────────────────────────────── -->
+      <div class="top-nav">
+        <div class="logo">FinLearn</div>
+        <div class="nav-pills">
+          <div class="nav-pill streak" onclick="showDailyRewardModal(S.loginDayCount||1)" style="cursor:pointer">🔥 <span class="pv" id="nav-streak">0</span></div>
+          <div id="streak-shield-icon" style="display:inline-flex;align-items:center;margin-left:6px;"></div>
+          <div id="nav-shield-wrap" class="nav-pill shield-pill" style="display:none;">🛡️ <span class="pv" id="nav-shields">0</span></div>
+          <div class="nav-pill xpill" onclick="showXPPanel()" style="cursor:pointer;">⚡ <span class="pv" id="nav-xp">0 XP</span></div>
+          <button id="mute-all-btn" class="nav-pill" onclick="toggleMuteAll()" title="Silencio total" style="background:rgba(255,255,255,.06);border:none;padding:4px 8px;border-radius:20px;cursor:pointer;font-size:13px;color:var(--text3);">🔔</button>
+          <div id="rpg-multiplier-badge" class="rpg-mult-badge" style="display:none;"><span id="rpg-mult-val">×1.0</span> 🔥</div>
+          <button class="nav-pill theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema claro/oscuro" style="background:rgba(255,255,255,.06);border:none;padding:4px 8px;border-radius:20px;cursor:pointer;font-size:13px;color:var(--text3);">🌙</button>
+          <div class="nav-avatar" id="home-nav-av" onclick="goTo('profile')" title="Mi perfil">🌱</div>
+          <button class="nav-avatar" id="nav-account-btn" onclick="sbHandleAccountBtn()" title="Mi cuenta" style="font-size:18px;background:transparent;border:none;flex-shrink:0;">
+            <span id="nav-account-icon">👤</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── LIVE PRICE TICKER ───────────────────────────────────── -->
+      <div class="price-ticker-wrap" id="price-ticker-wrap">
+        <div class="price-ticker" id="price-ticker">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ── ANIMATED BG ──────────────────────────────────────── -->
+      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+        <div class="bg-orb" style="width:500px;height:500px;background:var(--accent);top:-150px;left:-100px;"></div>
+        <div class="bg-orb" style="width:350px;height:350px;background:var(--accent2);bottom:0;right:-80px;"></div>
+        <div class="bg-grid" style="opacity:.02;"></div>
+        <div class="noise-overlay"></div>
+      </div>
+
+      <!-- ── HIDDEN JS ANCHORS (IDs requeridos por bundle.js) ── -->
+      <div style="display:none;">
+        <div id="fl-streak-alert"></div>
+        <div id="ticker-inner"></div>
+        <div id="patr-amount"></div><div id="patr-badge-icon"></div><div id="patr-badge-label"></div>
+        <div id="patr-change"></div><div id="patr-fill"></div><div id="patr-msg"></div>
+        <div id="patr-p10"></div><div id="patr-p20"></div><div id="patr-pct"></div>
+        <div id="patrimony-growth-banner"></div>
+        <div id="invite-input"></div>
+        <div id="music-control"></div>
+        <div id="pm-plan-badge"></div>
+        <div id="xp-level-bar"><div id="xp-level-fill" style="width:0%"></div></div>
+        <div id="home-level-lbl"></div><div id="home-xp-to-next"></div>
+        <!-- P4-B: título de rango en home -->
+        <div id="home-rank-title" class="home-rank-title-badge"></div>
+        <div id="home-rank-next" class="home-rank-next-hint"></div>
+        <div id="home-perc-num"></div><div id="home-perc-count"></div>
+        <div id="fl-perc-breakdown"></div>
+        <div id="gt-sub"></div>
+        <div id="id-curr-desc"></div>
+        <div id="ina-icon"></div><div id="ina-label"></div><div id="ina-streak-icon"></div><div id="ina-streak-txt"></div><div id="ina-cta"></div>
+        <div id="lb-name"></div>
+        <div id="patr-projections"></div>
+        <div id="temporal-milestones"></div>
+        <div id="streak-risk-banner-host"></div>
+        <div id="dyn-banner-wrap"></div>
+      </div>
+
+      <!-- ── HOME SKELETON (visible mientras carga renderHomeScreen) ── -->
+      <div id="home-skeleton" style="display:none;padding:16px 16px 0;position:relative;z-index:1;">
+        <div style="height:76px;background:rgba(255,255,255,.06);border-radius:16px;margin-bottom:10px;animation:skeletonPulse 1.4s ease-in-out infinite;"></div>
+        <div style="height:110px;background:rgba(255,255,255,.06);border-radius:16px;margin-bottom:10px;animation:skeletonPulse 1.4s ease-in-out infinite .15s;"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div style="height:90px;background:rgba(255,255,255,.06);border-radius:14px;animation:skeletonPulse 1.4s ease-in-out infinite .3s;"></div>
+          <div style="height:90px;background:rgba(255,255,255,.06);border-radius:14px;animation:skeletonPulse 1.4s ease-in-out infinite .45s;"></div>
+        </div>
+        <div style="height:60px;background:rgba(255,255,255,.06);border-radius:16px;animation:skeletonPulse 1.4s ease-in-out infinite .6s;"></div>
+      </div>
+
+      <div class="home-inner" style="position:relative;z-index:1;">
+
+        <!-- DAILY HUB ──────────────────────────────────────────────── -->
+        <div id="daily-hub" style="margin-bottom:8px;"></div>
+
+        <!-- STREAK BANNER ───────────────────────────────────────── -->
+        <div id="home-streak-banner" style="display:none;margin-bottom:8px;"></div>
+
+        <!-- F33 — EARN BACK BANNER (racha en peligro) ───────── -->
+        <div id="f33-earn-back-banner" style="display:none;"></div>
+
+        <!-- SEASONAL EVENT BANNER ───────────────────────────────── -->
+        <div id="seasonal-banner" style="display:none;"></div>
+
+        <!-- M1 — DOBLE XP BANNER ───────────────────────────── -->
+        <div id="m1-dxp-banner" style="display:none;" class="mb8"></div>
+
+        <!-- CTA "Continúa aprendiendo" ──────────────────────── -->
+        <div id="home-continue-cta" style="display:none;" class="mb16"></div>
+
+        <!-- STREAK CARD — Racha y ruleta diaria ─────────────── -->
+        <div id="streak-card-widget" class="mb16"></div>
+
+        <!-- Explorar más A: simulador, ruta, laboratorio, noticias, accion semanal -->
+        <button class="home-section-toggle" onclick="toggleHomeSection('home-sec-a', this)">
+          🔧 Simulador, ruta y noticias <span class="hs-arrow">▾</span>
+        </button>
+        <div id="home-sec-a" style="display:none;">
+
+        <!-- SIMULADOR — Cartera de inversión virtual ────────── -->
+        <div id="sim-widget" class="mb16"></div>
+
+        <!-- F3X — Ruta de aprendizaje personalizada ─────────── -->
+        <div id="learning-path-card" class="mb16"></div>
+
+
+        <!-- LABORATORIO SHORTCUT ───────────────────────────── -->
+        <div id="lab-shortcut-card" class="mb16"></div>
+
+        <!-- EVENTOS DE ACTUALIDAD ──────────────────────────── -->
+        <div id="news-card" class="mb16"></div>
+
+        <!-- REAL ACTIONS AREA (weekly action + real money) ─── -->
+        <div id="home-actions-area"></div>
+
+        </div><!-- /home-sec-a -->
+
+        <!-- ① MÓDULOS — primera sección ────────────────────── -->
+        <div class="card modules-section-card">
+          <div class="sec-head mb12">
+            <div class="sec-title">📚 Módulos de aprendizaje</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-ghost btn-sm mod-view-btn active" id="btn-view-map" onclick="switchModView('map')" title="Vista mapa">🗺️ Mapa</button>
+              <button class="btn btn-ghost btn-sm mod-view-btn" id="btn-view-list" onclick="switchModView('list')" title="Vista lista">☰ Lista</button>
+            </div>
+          </div>
+
+          <!-- Skill tree (mapa) ── -->
+          <div id="f28-skill-tree" class="f28-wrap"></div>
+
+          <!-- Branch tabs + cards (lista) ── -->
+          <div class="modules-grid" id="modules-grid" style="display:none;"></div>
+          <div id="modules-show-more-wrap" style="text-align:center;margin-top:8px;display:none;">
+            <button class="btn btn-ghost btn-sm" id="modules-show-more-btn" onclick="toggleModulesExpand()" style="width:100%;padding:10px;">
+              Ver todos los módulos ▾
+            </button>
+          </div>
+        </div>
+
+        <!-- ② HERO CARD COMPACTO ────────────────────────────── -->
+        <div class="hero-card" id="finprofile-card">
+          <div class="hero-top">
+            <div class="hero-left">
+              <div class="hero-eyebrow-row">
+                <span class="hero-eyebrow" id="fpcard-eyebrow">Patrimonio simulado</span>
+                <button class="hero-real-btn" id="hero-real-btn" onclick="F25_open()" title="Actualizar con tus datos reales">
+                  <span id="hero-real-btn-label">📊 Mi patrimonio real</span>
+                </button>
+              </div>
+              <div class="hero-amount-row">
+                <div class="hero-amount" id="fpcard-total">€0</div>
+                <div class="hero-real-badge" id="hero-real-badge" style="display:none;"></div>
+              </div>
+              <div id="fpcard-daily-delta" class="fpcard-daily-delta" style="display:none;"></div>
+              <div class="hero-proj" id="fpcard-proj"></div>
+            </div>
+            <div class="hero-ring">
+              <svg viewBox="0 0 76 76" width="68" height="68">
+                <circle class="health-ring-bg" cx="38" cy="38" r="32"/>
+                <circle class="health-ring-fg" id="health-ring-fg" cx="38" cy="38" r="32"
+                  stroke-dasharray="201" stroke-dashoffset="201" stroke="var(--accent)"/>
+              </svg>
+              <div class="hero-score" id="health-score-num">0%</div>
+              <div class="hero-score-label" id="fpcard-health-pct">Salud</div>
+            </div>
+          </div>
+
+          <!-- Desglose: de qué se compone el patrimonio -->
+          <div class="patr-breakdown" id="patr-breakdown"></div>
+
+          <!-- 4 stats grid -->
+          <div class="hero-stats">
+            <div class="hs"><div class="hs-label">DISPONIBLE</div><div class="hs-val g" id="fpg-savings">€0</div></div>
+            <div class="hs"><div class="hs-label">INVERTIDO</div><div class="hs-val b" id="fpg-invested">€0</div></div>
+            <div class="hs"><div class="hs-label">EN 10 AÑOS</div><div class="hs-val gold" id="fpg-10y">€0</div></div>
+            <div class="hs" onclick="if(!isPremium())PM_showPaywall('premium_feature')" style="cursor:pointer" data-pm-blur>
+              <div class="hs-label">EN 20 AÑOS</div><div class="hs-val o" id="fpg-20y">€0</div>
+            </div>
+          </div>
+          <div class="hero-supuesto" id="fpg-supuesto"></div>
+
+          <!-- Progress bar -->
+          <div class="hero-bar-row">
+            <span class="hero-bar-label">Independencia financiera</span>
+            <span class="hero-bar-label" id="fpcard-indep-pct">0%</span>
+          </div>
+          <div class="pbar thick" style="margin-bottom:12px;">
+            <div class="pbar-fill gold" id="fpcard-bar" style="width:0%;"></div>
+          </div>
+
+          <!-- Goal + level row -->
+          <div class="hero-footer">
+            <span class="hero-goal-txt" id="gt-goal-text">🏝️ Libertad financiera</span>
+            <div class="hero-badges">
+              <span class="tag tag-green" id="gt-pct">0%</span>
+              <span class="tag tag-purple" id="lb-num" style="font-family:'Syne';font-weight:800;">Lv.1</span>
+            </div>
+          </div>
+          <div class="pbar" style="margin-top:6px;">
+            <div class="pbar-fill" id="gt-fill" style="width:0%;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text2);margin-top:6px;" id="progress-text">0 módulos completados</div>
+
+          <!-- F24: Personalized onboarding message -->
+          <div id="ob-hero-msg" class="ob-hero-msg" style="display:none;"></div>
+
+          <!-- Health factors (compact) -->
+          <div class="health-factors" id="health-factors" style="margin-top:12px;"></div>
+          <div style="display:none;">
+            <div id="health-title"></div>
+            <div id="health-sub"></div>
+          </div>
+        </div>
+
+        <!-- Explorar más B: cofres, plan, graficos, retos y misiones -->
+        <button class="home-section-toggle" onclick="toggleHomeSection('home-sec-b', this)">
+          🎮 Cofres, retos y misiones <span class="hs-arrow">▾</span>
+        </button>
+        <div id="home-sec-b" style="display:none;">
+
+        <!-- F44 — COFRES + F50 TIENDA ─────────────────────── -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+          <div id="f44-chests" style="flex:1;"></div>
+          <button class="f50-shop-fab" onclick="F50_open()" title="Tienda de Mejoras">⚡ Tienda</button>
+        </div>
+        <div class="mb16"></div>
+
+        <!-- ② PATRIMONY CHART — curva histórica ─────────────── -->
+        <!-- ══════════════════════════════════════════════════════
+             F27 — PLAN DE ACCIÓN PERSONALIZADO
+        ══════════════════════════════════════════════════════ -->
+        <div id="f27-action-plan" class="f27-plan-card" style="display:none;">
+          <!-- Header -->
+          <div class="f27-plan-header">
+            <div class="f27-plan-title-row">
+              <div>
+                <div class="f27-plan-eyebrow">TU HOJA DE RUTA</div>
+                <div class="f27-plan-title">Plan de Acción</div>
+              </div>
+              <div class="f27-plan-progress-ring">
+                <svg viewBox="0 0 44 44" width="44" height="44">
+                  <circle class="f27-ring-bg" cx="22" cy="22" r="18"/>
+                  <circle class="f27-ring-fg" id="f27-ring-fg" cx="22" cy="22" r="18"
+                    stroke-dasharray="113" stroke-dashoffset="113"
+                    transform="rotate(-90 22 22)"/>
+                </svg>
+                <div class="f27-ring-label" id="f27-ring-label">0/5</div>
+              </div>
+            </div>
+            <!-- Barra de progreso global -->
+            <div class="f27-global-bar-wrap">
+              <div class="f27-global-bar" id="f27-global-bar" style="width:0%"></div>
+            </div>
+            <div class="f27-plan-sub" id="f27-plan-sub">Calculando tu plan…</div>
+          </div>
+
+          <!-- Steps -->
+          <div class="f27-steps" id="f27-steps"></div>
+
+          <!-- Footer: insight motivacional -->
+          <div class="f27-plan-footer" id="f27-plan-footer"></div>
+
+          <!-- Botón refrescar (si los datos cambian) -->
+          <button class="f27-refresh-btn" onclick="F27_refresh()" id="f27-refresh-btn" style="display:none;">
+            🔄 Actualizar plan con mis nuevos datos
+          </button>
+        </div>
+
+        <div class="patr-chart-wrap mb16" id="patr-chart-wrap" style="display:none;">
+          <div class="sec-head mb10">
+            <div class="sec-title">📈 Tu curva de patrimonio</div>
+            <div class="patr-chart-tabs">
+              <button class="pct-tab active" id="pct-tab-daily" onclick="switchPatrimonyTab('daily')">📅 Días</button>
+              <button class="pct-tab" id="pct-tab-years" onclick="switchPatrimonyTab('years')">📊 Años</button>
+            </div>
+          </div>
+          <!-- Tab: Daily SVG -->
+          <div id="patr-daily-wrap" style="position:relative;min-height:130px;"></div>
+          <!-- Tab: Yearly Chart.js -->
+          <div id="patr-yearly-wrap" style="position:relative;height:160px;display:none;">
+            <canvas id="patrimony-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- ② ¿SABÍAS QUE? — compacto ──────────────────────── -->
+        <div class="facts-widget mb16">
+          <div class="facts-eyebrow">💡 ¿Sabías que…?</div>
+          <div class="facts-text" id="facts-text" style="transition:opacity .4s;">Cargando dato…</div>
+          <div class="facts-source" id="facts-source"></div>
+          <div class="facts-dots" id="facts-dots"></div>
+        </div>
+
+        <!-- ② CAL — Próximo evento de calendario ──────────────── -->
+        <div id="cal-next-event"></div>
+
+        <!-- ③ COST OF INACTION — solo si JS lo activa ───────── -->
+        <div class="inaction-module state-warning" id="inaction-module" style="display:none;">
+          <div class="ina-amount" id="ina-amount">−€2,47</div>
+          <div class="ina-desc" id="ina-desc"></div>
+        </div>
+
+        <!-- ④ PROYECCIÓN — slider interactivo ──────────────── -->
+        <div class="proj-widget mb16">
+          <div class="proj-head">
+            <div class="h3">🔮 Tu proyección</div>
+            <div class="proj-slider-row">
+              <span style="font-size:11px;color:var(--text2);">€/mes</span>
+              <input type="range" class="proj-slider" id="proj-slider" min="50" max="1000" step="50" value="200" oninput="updateProjection()">
+              <span class="proj-val" id="proj-slider-val">200€</span>
+            </div>
+          </div>
+          <div class="proj-result">
+            <div class="pr-box">
+              <div class="pr-val" id="proj-10y">€36.589</div>
+              <div class="pr-lab">En 10 años · 8%/año</div>
+            </div>
+            <div class="pr-box" data-pm-blur onclick="if(!isPremium())PM_showPaywall('premium_feature')" style="cursor:pointer;">
+              <div class="pr-val" id="proj-30y">€273.450</div>
+              <div class="pr-lab">En 30 años · 8%/año</div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:var(--text3);margin-top:6px;text-align:center;">*Proyección orientativa. Rentabilidades pasadas no garantizan futuras.</div>
+        </div>
+
+        <!-- ④b RETOS DE ESCENARIO ──────────────────────────── -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button class="retos-btn" onclick="openScenariosScreen()" style="flex:1;margin-bottom:0;">
+            <span class="retos-icon">⚡</span>
+            <div class="retos-text-wrap">
+              <div class="retos-title">Retos de Escenario</div>
+              <div class="retos-sub">Crisis 2008 · FIRE · Deudas…</div>
+            </div>
+          </button>
+          <button class="retos-btn duel-btn" onclick="DUEL.start()" style="flex:1;margin-bottom:0;border-color:rgba(110,86,255,.6);background:rgba(110,86,255,.08);">
+            <span class="retos-icon">⚔️</span>
+            <div class="retos-text-wrap">
+              <div class="retos-title" style="color:#a78bfa;">Quiz Duelo</div>
+              <div class="retos-sub" style="color:rgba(110,86,255,.7);">10 preguntas · XP al ganador</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- ④c MISIONES SEMANALES ─────────────────────────── -->
+        <div class="missions-card" id="missions-card">
+          <div class="missions-header" onclick="toggleMissionsPanel()">
+            <div class="missions-header-left">
+              <span class="missions-title-icon">🏆</span>
+              <div>
+                <div class="missions-title">Misiones semanales</div>
+                <div class="missions-subtitle" id="missions-subtitle">Cargando…</div>
+              </div>
+            </div>
+            <div class="missions-header-right">
+              <div class="missions-xp-badge" id="missions-xp-badge">+0 XP</div>
+              <span class="missions-chevron" id="missions-chevron">▾</span>
+            </div>
+          </div>
+          <div class="missions-body" id="missions-body" style="display:none;">
+            <div id="missions-list"></div>
+            <div class="missions-footer" id="missions-footer"></div>
+          </div>
+        </div>
+
+        <button class="coach-cta-btn" onclick="AI_COACH.askQuestion()">
+          🤖 <strong>FinAI</strong> — Tu coach financiero personal
+        </button>
+        <button class="lifestyle-cta-btn" onclick="goTo('lifestyle')">
+          <span class="lifestyle-cta-icons">🛍️vs🔥</span>
+          <div class="lifestyle-cta-text">
+            <div class="lifestyle-cta-title">Comparador de Estilos de Vida</div>
+            <div class="lifestyle-cta-sub">Consumista · Tú · FIRE — proyección a 30 años</div>
+          </div>
+          <span class="lifestyle-cta-arrow">→</span>
+        </button>
+
+        <!-- F21 + F22 — herramientas de decisión -->
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button class="tool-cta-btn" onclick="_BUDGET.open()" style="flex:1;">
+            <span class="tool-cta-icon">📊</span>
+            <div class="tool-cta-text">
+              <div class="tool-cta-title">Mi Presupuesto</div>
+              <div class="tool-cta-sub">Editor mensual</div>
+            </div>
+          </button>
+          <button class="tool-cta-btn tool-cta-orange" onclick="_DECISION.open()" style="flex:1;">
+            <span class="tool-cta-icon">🤔</span>
+            <div class="tool-cta-text">
+              <div class="tool-cta-title">¿Compro o invierto?</div>
+              <div class="tool-cta-sub">Coste real</div>
+            </div>
+          </button>
+        </div>
+
+        </div><!-- /home-sec-b -->
+
+        <!-- ④d ACCIÓN DIARIA (DCA) ──────────────────────────── -->
+        <div class="dca-card mb16" id="dca-card">
+          <div id="dca-not-done">
+            <div class="dca-header">
+              <span class="dca-eyebrow">🎯 Acción del día</span>
+              <span class="dca-streak-badge">🔥 <span id="dca-streak-nav">0</span> racha</span>
+            </div>
+            <div class="dca-q-title" id="dca-q-title">Cargando pregunta…</div>
+            <div class="dca-q-text"  id="dca-q-text"></div>
+            <div class="dca-opts"    id="dca-q-opts"></div>
+          </div>
+          <div id="dca-done" style="display:none;">
+            <div class="dca-done-inner">
+              <div class="dca-done-icon">✅</div>
+              <div class="dca-done-title" id="dca-done-msg">¡Acción de hoy completada!</div>
+              <div class="dca-done-sub" id="dca-done-sub">Vuelve mañana para mantener tu racha 🔥</div>
+              <button class="btn btn-secondary btn-sm" style="margin-top:12px;width:100%;" onclick="shareDCA()">📤 Compartir resultado</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explorar más C: retos diarios extra -->
+        <button class="home-section-toggle" onclick="toggleHomeSection('home-sec-c', this)">
+          ⚔️ Más retos diarios <span class="hs-arrow">▾</span>
+        </button>
+        <div id="home-sec-c" style="display:none;">
+
+        <!-- F42 — PROBLEMA DEL DÍA ─────────────────────────── -->
+        <div id="f42-daily-problem" class="mb16"></div>
+
+        <!-- F29 — CAJA SORPRESA DIARIA ────────────────────── -->
+        <div id="f29-surprise-box" class="f29-wrap mb16"></div>
+
+        <!-- F34 — RETO DIARIO ───────────────────────────────── -->
+        <div id="f34-daily-challenge" class="mb16"></div>
+
+        <!-- F35 — MISIONES DIARIAS (3 simultáneas) ─────────── -->
+        <div id="f35-quest-board" class="mb16"></div>
+
+        <!-- F32 — LIGA SEMANAL (home) ───────────────────────── -->
+        <div id="f32-league-widget" class="mb16"></div>
+        <!-- F46 — HEARTS ────────────────────────────────────── -->
+        <div id="f46-hearts-row" class="mb8"></div>
+
+        <!-- M3 — FRIEND STREAK ─────────────────────────────── -->
+        <div id="m3-friend-streak" class="mb16"></div>
+        <!-- F30 — MISIONES GRUPALES ─────────────────────────── -->
+        <div id="f30-group-mission" class="mb16"></div>
+
+        </div><!-- /home-sec-c -->
+
+        <!-- ⑥ QUICK STATS ROW ─────────────────────────────── -->
+        <div class="quick-stats-row mb16">
+          <div class="qs-box"><div class="qs-val" id="ts-days">0</div><div class="qs-lab">Días activo</div></div>
+          <div class="qs-box"><div class="qs-val" id="ts-streak">0</div><div class="qs-lab">Racha</div></div>
+          <div class="qs-box"><div class="qs-val" id="ts-mods">0</div><div class="qs-lab">Módulos</div></div>
+          <div class="qs-box" onclick="goTo('rank')" style="cursor:pointer;">
+            <div class="qs-val" style="color:var(--accent2);" id="id-current-tag">Aprendiz</div>
+            <div class="qs-lab">Nivel</div>
+          </div>
+        </div>
+
+        <!-- Explorar más D: ingresos simulados y comunidad -->
+        <button class="home-section-toggle" onclick="toggleHomeSection('home-sec-d', this)">
+          👥 Ingresos y comunidad <span class="hs-arrow">▾</span>
+        </button>
+        <div id="home-sec-d" style="display:none;">
+
+        <!-- 💼 PANEL INGRESOS SIMULADOS ──────────────────────── -->
+        <div id="income-summary-panel" class="income-panel mb16" onclick="openModal('m-income-explainer')" style="cursor:pointer;"></div>
+
+        <!-- Modal explicativo de ingresos -->
+        <div id="m-income-explainer" class="modal-overlay" style="display:none;">
+          <div class="modal-box" style="max-width:420px;">
+            <button class="modal-close-btn" onclick="closeModal('m-income-explainer')">✕</button>
+            <h3 style="margin:0 0 12px;font-size:18px;">💼 Tus ingresos simulados</h3>
+            <div id="income-modal-body"></div>
+            <button class="btn btn-primary btn-block mt8" onclick="closeModal('m-income-explainer');goTo('life')">Ver simulador de vida →</button>
+            <button class="btn btn-ghost btn-block btn-sm mt4" onclick="closeModal('m-income-explainer')">Cerrar</button>
+          </div>
+        </div>
+
+        <!-- ⑦ IDENTIDAD — hidden, IDs requeridos por JS ────── -->
+        <div style="display:none;">
+          <div id="identity-stages"></div>
+          <div id="id-curr-name"></div>
+          <div id="identity-modules-count"></div>
+          <div id="identity-xp-count"></div>
+          <div id="id-next-badge"></div>
+          <div id="id-prog-pct"></div>
+          <div id="id-prog-fill"></div>
+          <div id="id-current-tag-old"></div>
+        </div>
+
+        <!-- ── COMUNIDAD (feed de actividad) ─────────────────── -->
+        <div class="sec-head mb8" style="margin-top:4px;">
+          <div class="sec-title">👥 Comunidad</div>
+          <button class="btn btn-ghost btn-sm" onclick="goTo('community')" style="font-size:11px;padding:4px 10px;">Ver todo →</button>
+        </div>
+        <div id="home-community-feed" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 14px 4px;margin-bottom:20px;"></div>
+
+        </div><!-- /home-sec-d -->
+
+      </div><!-- /home-inner -->
+    </div>
+    <!-- ══════════════════════════════════════
+         SCREEN: LESSON
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-lesson">
+      <div class="top-nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();safeGoHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="audio-btn" id="audio-read-btn" onclick="AUDIO.toggle()" title="Leer en voz alta">🔊</button>
+        <!-- SPEEDRUN TIMER ──────────────────────────────────────── -->
+        <div id="speedrun-timer-wrap" style="display:none;align-items:center;gap:6px;padding:0 8px;">
+          <span style="font-size:13px;">⚡</span>
+          <span class="font-mono" id="speedrun-timer-display" style="font-size:13px;font-weight:700;color:#f0b429;">0:00</span>
+        </div>
+        <div style="flex:1;padding:0 14px;">
+          <div class="pbar thick"><div class="pbar-fill" id="lesson-prog" style="width:0%;"></div></div>
+        </div>
+        <span class="font-mono" style="font-size:11px;color:var(--text2);" id="lesson-step-lbl">0/0</span>
+        <div id="lf-hearts-display" style="display:flex;align-items:center;gap:1px;padding-left:8px;"></div>
+      </div>
+
+      <!-- Module navigation bar -->
+      <div class="lesson-mod-bar" id="lesson-mod-bar">
+        <button class="lmb-back" onclick="if(typeof SFX!=='undefined')SFX.back();safeGoHome()">← Módulos</button>
+        <div class="lmb-pills" id="lmb-pills"></div>
+        <div class="lmb-nav">
+          <button class="lmb-btn" id="lmb-prev" onclick="lessonPrev()" disabled>‹</button>
+          <button class="lmb-btn" id="lmb-next-mod" onclick="lessonNextModule()">›</button>
+        </div>
+      </div>
+
+      <div class="lesson-inner" id="lesson-content"></div>
+
+      <div class="lesson-footer">
+        <div class="lf-prog-wrap">
+          <div class="lf-prog-info">
+            <span class="lf-step-lbl">Paso <strong id="lf-step-num">0</strong>/<span id="lf-step-total">0</span></span>
+            <span class="lf-xp">⚡ <strong id="lf-xp-val">+150 XP</strong> al completar</span>
+          </div>
+          <div class="lf-prog-bar"><div class="lf-prog-fill" id="lf-prog-fill" style="width:0%;"></div></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="lesson-next-btn" onclick="lessonNext()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: CERTIFICATE
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-cert">
+      <div class="cert-wrap">
+        <div class="cert-card">
+          <div class="cert-shine"></div>
+          <div class="cert-lines"></div>
+          <div class="cert-logo-txt">FinLearn</div>
+          <div class="cert-badge-icon">🏆</div>
+          <div class="cert-issued">CERTIFICADO DE LOGRO</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:6px;">Acredita que</div>
+          <div class="cert-name-big" id="cert-name">Tu nombre</div>
+          <div class="cert-mod-label" id="cert-mod">completó <strong>Interés Compuesto</strong></div>
+          <div class="cert-stats-row">
+            <div class="cs-box"><div class="cs-val" id="cert-score">100%</div><div class="cs-lab">Puntuación</div></div>
+            <div class="cs-box"><div class="cs-val" id="cert-xp">+150 XP</div><div class="cs-lab">Ganados</div></div>
+            <div class="cs-box"><div class="cs-val" id="cert-rank">Top —%</div><div class="cs-lab">En tu liga</div></div>
+          </div>
+          <div class="cert-footer-txt" id="cert-date">Emitido el — · FinLearn™</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-primary btn-block" onclick="shareCert('twitter')">🐦 Compartir en X (Twitter)</button>
+          <button class="btn btn-block" style="background:linear-gradient(135deg,#0088cc,#2ca5e0);color:#fff;" onclick="shareCert('linkedin')">💼 Compartir en LinkedIn</button>
+          <button class="btn btn-secondary btn-block" onclick="toast('⬇️ Descargando…','El certificado PNG está listo','t-success')">⬇️ Descargar imagen</button>
+          <button class="btn btn-ghost btn-block" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')">Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: HERRAMIENTAS REALES
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-guides">
+      <!-- renderGuidesScreen() rellena este contenedor -->
+    </div>
+
+    <div class="screen" id="s-tools">
+      <!-- renderToolsScreen() rellena este contenedor -->
+    </div>
+
+    <!-- Tool Modal — overlay full-screen para cada herramienta -->
+    <div id="tool-modal" class="tool-modal-overlay">
+      <!-- T1-T6 inyectan su HTML aquí -->
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: RANKING
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-rank">
+      <div class="top-nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="logo">Ranking</div>
+        <div class="tag tag-gold" id="rank-week-badge">Semana 1</div>
+      </div>
+
+      <!-- Animated bg -->
+      <div style="position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;">
+        <div class="bg-orb" style="width:400px;height:400px;background:var(--accent4);top:-100px;left:50%;transform:translateX(-50%);opacity:.08;"></div>
+        <div class="noise-overlay"></div>
+      </div>
+
+      <div class="rank-inner" style="position:relative;z-index:1;">
+        <div class="ticker mb16">
+          <div class="pdot"></div>
+          <span>El ranking se reinicia en <em id="rank-reset">3d 14h</em> · Gana XP para subir</span>
+        </div>
+        <div class="podium" id="podium"></div>
+        <div class="my-pos-card mb16">
+          <div>
+            <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Tu posición</div>
+            <div class="flex items-center gap8">
+              <span class="mpc-pos" id="my-rank-pos">#—</span>
+              <span style="font-size:12px;color:var(--text2);">de <span id="total-rank-users">12</span> en tu liga</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--text2);margin-bottom:4px;">Para top 10</div>
+            <div class="font-mono" style="font-size:16px;color:var(--gold);" id="xp-to-top10">+— XP</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="toast('📤 Posición compartida','¡Comparte tu progreso!','t-social')">📤 Compartir</button>
+        </div>
+        <div class="full-rank-list" id="full-rank-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: PROFILE
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-profile">
+      <div class="top-nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="logo">Perfil</div>
+        <button class="btn btn-secondary btn-sm" onclick="goTo('stats')" style="font-size:11px;" title="Estadísticas" aria-label="Estadísticas">📊<span class="pt-txt">&nbsp;Estadísticas</span></button>
+        <button class="btn btn-secondary btn-sm" onclick="shareProgress()" title="Compartir" aria-label="Compartir">📸<span class="pt-txt">&nbsp;Compartir</span></button>
+        <button class="btn btn-ghost btn-sm theme-toggle-btn" data-label="1" onclick="toggleTheme()" style="font-size:11px;" title="Cambiar tema" aria-label="Cambiar tema">🌙<span class="pt-txt">&nbsp;Tema</span></button>
+        <button class="btn btn-ghost btn-sm" onclick="if(typeof PUSH_openSettings==='function')PUSH_openSettings()" style="font-size:11px;" title="Notificaciones" aria-label="Notificaciones">🔔<span class="pt-txt">&nbsp;Notifs</span></button>
+      </div>
+
+      <div class="prof-inner" id="profile-inner">
+        <!-- Profile hero -->
+        <div class="prof-hero mb16">
+          <div class="ph-orb"></div>
+          <div class="prof-level-ring">
+            <div class="prof-av" id="prof-av" onclick="openModal('m-avatar')" title="Cambiar avatar">🌱</div>
+          </div>
+          <div class="prof-name" id="prof-name">Mi perfil</div>
+          <!-- P4-B: badge de título de rango -->
+          <div class="prof-rank-title" id="prof-rank-title">🌱 Aprendiz Financiero</div>
+          <div class="prof-handle" id="prof-handle">@usuario · Nivel 1 · 🌱 Aprendiz</div>
+          <div class="prof-stats">
+            <div class="pstat"><div class="pstat-v" id="prof-xp-total">0</div><div class="pstat-l">XP Total</div></div>
+            <div class="pstat"><div class="pstat-v" id="prof-streak-val">🔥0</div><div class="pstat-l">Racha actual</div></div>
+            <div class="pstat"><div class="pstat-v" id="prof-max-streak-val">🏅0</div><div class="pstat-l">Mejor racha</div></div>
+            <div class="pstat"><div class="pstat-v" id="prof-modules-count">0</div><div class="pstat-l">Módulos</div></div>
+          </div>
+          <!-- P4-A: Shields display -->
+          <div id="prof-shields-row" class="prof-shields-row" style="display:none;">
+            <span class="pshr-label">Escudos de racha:</span>
+            <span id="prof-shields-icons"></span>
+          </div>
+        </div>
+
+        <!-- P4-A: Streak milestone badges -->
+        <div class="card mb16" id="streak-badges-card">
+          <div class="h3 mb10">🔥 Hitos de racha</div>
+          <div id="streak-badges-list" class="streak-badges-list"></div>
+        </div>
+
+        <!-- Percentile card -->
+        <div class="perc-card mb16">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px;">Tu posición en la comunidad</div>
+          <div class="pc-big" id="prof-percentile">Top —%</div>
+          <div class="pc-sub">Por delante de <strong id="prof-ahead-count" style="color:var(--text);">— usuarios</strong></div>
+          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:14px;" onclick="toast('📤 Posición compartida','¡Tu comunidad lo verá!','t-social')">📤 Compartir mi posición</button>
+        </div>
+
+        <!-- P3-B: Estadísticas personales -->
+        <div class="card mb16 prof-stats-ext" id="prof-stats-ext-card">
+          <div class="h3 mb12">📊 Mis estadísticas</div>
+          <div class="pse-grid">
+            <div class="pse-item">
+              <div class="pse-val" id="prof-week-xp">—</div>
+              <div class="pse-lbl">XP esta semana</div>
+            </div>
+            <div class="pse-item">
+              <div class="pse-val" id="prof-lastweek-xp">—</div>
+              <div class="pse-lbl">Semana anterior</div>
+            </div>
+            <div class="pse-item">
+              <div class="pse-val" id="prof-study-time">—</div>
+              <div class="pse-lbl">Horas de estudio</div>
+            </div>
+            <div class="pse-item">
+              <div class="pse-val" id="prof-top-branch">—</div>
+              <div class="pse-lbl">Rama destacada</div>
+            </div>
+          </div>
+          <div class="pse-delta-row" id="prof-xp-delta-row" style="display:none;">
+            <span id="prof-xp-delta-icon">📈</span>
+            <span id="prof-xp-delta-txt">—</span>
+          </div>
+        </div>
+
+        <!-- P4-B: Panel de rangos -->
+        <div id="level-titles-panel" class="mb16"></div>
+
+        <!-- P4-D: Carta de personaje -->
+        <button class="cc-entry-btn mb16" onclick="openCharCard()">
+          <span style="font-size:22px;">🃏</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text1);">Mi carta de personaje</div>
+            <div style="font-size:11px;color:var(--text2);">Ver y compartir tu progreso como carta de jugador</div>
+          </div>
+          <span style="color:var(--text3);margin-left:auto;font-size:16px;">→</span>
+        </button>
+
+        <!-- Goal progress -->
+        <div class="card mb16">
+          <div class="h3 mb12">🎯 Mi objetivo personal</div>
+          <div class="goal-tracker" style="background:transparent;border:none;padding:0;">
+            <div class="gt-top">
+              <div class="gt-goal" id="prof-goal-txt">🏝️ Libertad financiera</div>
+              <div class="gt-pct" id="prof-goal-pct">0%</div>
+            </div>
+            <div class="pbar thick"><div class="pbar-fill" id="prof-goal-fill" style="width:0%;"></div></div>
+            <div class="gt-sub" style="margin-top:6px;"><span id="progress-text-profile">0</span> módulos completados</div>
+          </div>
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">Tiempo estimado para tu meta</div>
+            <div class="flex items-center gap8">
+              <div class="font-syne" style="font-size:22px;color:var(--gold);" id="prof-time-to-goal">—</div>
+              <div style="font-size:12px;color:var(--text2);">a tu ritmo actual</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mi Situación Financiera Real -->
+        <div id="prof-fin-health" style="display:none;margin-bottom:16px;"></div>
+
+        <!-- Achievements -->
+        <div class="sec-head mb12"><div class="sec-title">🏅 Logros</div></div>
+        <div class="ach-summary" style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:8px;"></div>
+        <div class="ach-grid" id="ach-grid"></div>
+
+        <!-- F31 Badges / F32 Liga / Ranking — movidos desde home -->
+        <div id="f31-profile-badges" class="f31-badges-row" style="margin:12px 0;"></div>
+        <div id="f32-profile-league" class="mb16"></div>
+        <div id="home-rank-list-profile" class="mb16"></div>
+
+        <!-- F19: Test de personalidad inversora -->
+        <div class="sec-head mb10" style="margin-top:20px;"><div class="sec-title">&#x1F9E0; Tu perfil inversor</div></div>
+        <div id="investor-profile-card" class="inv-profile-card mb16" style="display:none;">
+          <!-- populated by renderProfileScreen -->
+        </div>
+        <button class="inv-test-btn mb16" onclick="INVESTOR_TEST.open()">
+          <span class="inv-test-icon" id="inv-test-icon">&#x1F3AF;</span>
+          <div class="inv-test-text">
+            <div class="inv-test-title" id="inv-test-title">Test de Personalidad Inversora</div>
+            <div class="inv-test-sub" id="inv-test-sub">Descubre si eres Conservador, Moderado, Agresivo o FIRE Seeker</div>
+          </div>
+          <span style="color:var(--text3);font-size:16px;">&#x2192;</span>
+        </button>
+
+        <!-- F13: Certificado oficial -->
+        <div id="prof-cert-card" class="cert-cta-card mb16" style="display:none;">
+          <div class="cert-cta-left">
+            <div class="cert-cta-icon">&#x1F4DC;</div>
+            <div>
+              <div class="cert-cta-title">Tu certificado est&#xE1; listo</div>
+              <div class="cert-cta-sub">Descarga tu diploma oficial personalizado</div>
+            </div>
+          </div>
+          <button id="prof-cert-btn" class="btn-cert-cta" style="display:none;" onclick="DynCert.generate()">
+            Generar <span class="btn-cert-shine"></span>
+          </button>
+        </div>
+
+        <!-- F22: Simulador decisiones en perfil -->
+        <button class="ms-entry-btn mb12" onclick="_DECISION.open()" style="border-color:rgba(240,180,41,.25);background:rgba(240,180,41,.05);">
+          <span style="font-size:20px;">&#x1F914;</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text1);">&#xBF;Compro o invierto?</div>
+            <div style="font-size:10px;color:var(--text2);">Calcula el coste real de tus decisiones</div>
+          </div>
+          <span style="color:var(--text3);margin-left:auto;">&#x2192;</span>
+        </button>
+
+        <!-- F14: Flashcards SRS entry -->
+        <div class="sec-head mb10" style="margin-top:20px;"><div class="sec-title">&#x1F9E0; Repaso r&#xE1;pido</div></div>
+        <button class="fc-entry-btn mb16" onclick="_FC.open()">
+          <div class="fc-entry-left">
+            <span class="fc-entry-icon">&#x1F0CF;</span>
+            <div>
+              <div class="fc-entry-title">Flashcards SRS</div>
+              <div class="fc-entry-sub">5 tarjetas diarias &#xB7; repetici&#xF3;n espaciada</div>
+            </div>
+          </div>
+          <span class="fc-entry-arrow">&#x2192;</span>
+        </button>
+
+        <!-- ★ DASHBOARD: Curva de Aprendizaje XP Semanal -->
+        <div class="sec-head mb12"><div class="sec-title">📊 Curva de aprendizaje</div></div>
+        <div class="xp-chart-card mb16" id="xp-chart-card">
+          <div class="xp-chart-header">
+            <div>
+              <div class="xp-chart-title">XP Semanal</div>
+              <div class="xp-chart-sub">Últimas 7 sesiones de aprendizaje</div>
+            </div>
+            <div class="xp-chart-total" id="xp-chart-total">+0 XP</div>
+          </div>
+          <div class="xp-chart-wrap">
+            <svg id="xp-svg-chart" class="xp-svg" viewBox="0 0 280 80" preserveAspectRatio="none"></svg>
+            <div class="xp-chart-labels" id="xp-chart-labels"></div>
+          </div>
+        </div>
+
+        <!-- Activity -->
+        <div class="sec-head mb12"><div class="sec-title">📈 Actividad reciente</div></div>
+        <div id="activity-list"></div>
+
+        <!-- ★ CALCULADORA DE LIBERTAD FINANCIERA ──────────────────── -->
+        <div class="sec-head mb12"><div class="sec-title">🧮 Calculadora de Libertad</div></div>
+        <div class="calc-card mb16" id="calc-card">
+          <div class="calc-header">
+            <div class="calc-header-left">
+              <div class="calc-title">Interés Compuesto</div>
+              <div class="calc-sub">Mueve los sliders y ve crecer tu dinero</div>
+            </div>
+            <div class="calc-result-badge" id="calc-badge">€0</div>
+          </div>
+
+          <!-- Slider: Ahorro mensual -->
+          <div class="calc-row">
+            <div class="calc-row-meta">
+              <span class="calc-row-label">Ahorro mensual</span>
+              <span class="calc-row-val" id="calc-monthly-val">200 €/mes</span>
+            </div>
+            <div class="calc-slider-track">
+              <input type="range" class="calc-slider" id="calc-monthly"
+                min="50" max="2000" step="50" value="200"
+                oninput="CALC.update()">
+              <div class="calc-slider-fill" id="calc-monthly-fill" style="width:7.89%;"></div>
+            </div>
+          </div>
+
+          <!-- Slider: Años -->
+          <div class="calc-row">
+            <div class="calc-row-meta">
+              <span class="calc-row-label">Horizonte temporal</span>
+              <span class="calc-row-val" id="calc-years-val">20 años</span>
+            </div>
+            <div class="calc-slider-track">
+              <input type="range" class="calc-slider" id="calc-years"
+                min="1" max="40" step="1" value="20"
+                oninput="CALC.update()">
+              <div class="calc-slider-fill" id="calc-years-fill" style="width:47.5%;"></div>
+            </div>
+          </div>
+
+          <!-- Slider: Rentabilidad anual -->
+          <div class="calc-row">
+            <div class="calc-row-meta">
+              <span class="calc-row-label">Rentabilidad anual</span>
+              <span class="calc-row-val" id="calc-rate-val">7%</span>
+            </div>
+            <div class="calc-slider-track">
+              <input type="range" class="calc-slider" id="calc-rate"
+                min="1" max="15" step="0.5" value="7"
+                oninput="CALC.update()">
+              <div class="calc-slider-fill" id="calc-rate-fill" style="width:42.86%;"></div>
+            </div>
+          </div>
+
+          <!-- Resultado visual -->
+          <div class="calc-results">
+            <div class="calc-res-box">
+              <div class="calc-res-label">Capital aportado</div>
+              <div class="calc-res-val" id="calc-contributed">€48.000</div>
+            </div>
+            <div class="calc-res-arrow">→</div>
+            <div class="calc-res-box calc-res-box-accent">
+              <div class="calc-res-label">Valor final</div>
+              <div class="calc-res-val calc-res-big" id="calc-final">€ —</div>
+            </div>
+            <div class="calc-res-arrow">🔥</div>
+            <div class="calc-res-box calc-res-box-gold">
+              <div class="calc-res-label">Ganancias</div>
+              <div class="calc-res-val" id="calc-gains" style="color:var(--gold);">€ —</div>
+            </div>
+          </div>
+
+          <!-- Mini bar breakdown -->
+          <div class="calc-breakdown-bar" id="calc-breakdown-bar">
+            <div class="calc-bar-contrib" id="calc-bar-contrib" style="width:50%;"></div>
+            <div class="calc-bar-gains"   id="calc-bar-gains"   style="width:50%;"></div>
+          </div>
+          <div class="calc-bar-legend">
+            <span><span class="calc-leg-dot calc-leg-base"></span>Capital aportado</span>
+            <span><span class="calc-leg-dot calc-leg-gain"></span>Ganancias compuestas</span>
+          </div>
+
+          <!-- ★ CHART: Capital Invertido vs Patrimonio Total -->
+          <div class="calc-chart-wrap">
+            <canvas id="calc-chart" aria-label="Gráfica de crecimiento compuesto"></canvas>
+          </div>
+
+          <div class="calc-footnote">
+            * Cálculo: A = PMT × [(1+r)ⁿ−1] / r · Proyección orientativa, no garantizada.
+          </div>
+        </div>
+
+
+        <!-- ══ TRACKER DE DEUDAS ══════════════════════════════ -->
+        <div class="sec-head mb12">
+          <div class="sec-title">💳 Mis deudas</div>
+          <button class="btn btn-ghost btn-sm" onclick="openAddDebtModal()">+ Añadir</button>
+        </div>
+        <div id="debt-tracker-section">
+          <div id="debt-summary-card" style="display:none;" class="debt-summary-card mb12"></div>
+          <div id="debt-list"></div>
+          <div id="debt-empty" class="debt-empty">
+            <div style="font-size:32px;margin-bottom:8px;">💳</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text1);margin-bottom:4px;">Sin deudas registradas</div>
+            <div style="font-size:12px;color:var(--text2);">Añade tus deudas y te mostramos el plan óptimo para eliminarlas</div>
+            <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="openAddDebtModal()">Añadir primera deuda</button>
+          </div>
+          <div id="debt-plan-card" style="display:none;" class="debt-plan-card mb16"></div>
+        </div>
+
+        <!-- Modal: añadir deuda -->
+        <div class="modal-bg" id="m-add-debt">
+          <div class="modal-box" style="max-width:340px;">
+            <button class="modal-close" onclick="closeModal('m-add-debt')">✕</button>
+            <div class="h3 mb16">💳 Añadir deuda</div>
+            <div class="form-row mb12">
+              <label class="form-label">Nombre</label>
+              <input class="ob-input" id="debt-input-name" placeholder="Ej: Tarjeta Visa, Préstamo coche…" maxlength="40">
+            </div>
+            <div class="form-row mb12">
+              <label class="form-label">Saldo pendiente (€)</label>
+              <input class="ob-input" id="debt-input-balance" type="number" placeholder="5000" min="1">
+            </div>
+            <div class="form-row mb12">
+              <label class="form-label">Tipo de interés anual (TAE %)</label>
+              <input class="ob-input" id="debt-input-rate" type="number" placeholder="22" min="0" max="100" step="0.1">
+            </div>
+            <div class="form-row mb20">
+              <label class="form-label">Pago mínimo mensual (€)</label>
+              <input class="ob-input" id="debt-input-payment" type="number" placeholder="150" min="1">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="addDebt()">Añadir deuda</button>
+          </div>
+        </div>
+
+        <!-- PRIORIDAD 2: Personality Test + Branch Certs — inyectado por PROF_renderGamifCards() -->
+        <div id="prof-gamif-cards"></div>
+
+        <!-- SPEEDRUN RECORDS -->
+        <div class="prof-gamif-section" style="margin-top:12px;">
+          <div class="prof-gamif-title">&#9889; Récords Speedrun</div>
+          <div id="speedrun-records-list"></div>
+        </div>
+
+        <!-- AYUDA Y LEGAL -->
+        <div class="fl-ayuda" style="margin:18px 0 8px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:13px;line-height:1.5;color:var(--text2);">
+          <div style="font-weight:700;color:var(--text1);margin-bottom:4px;">¿Algo no funciona o tienes una idea?</div>
+          <div>Cuéntanos lo que sea, lo leemos todo.</div>
+          <button type="button" onclick="FL_abrirFeedback()" style="margin-top:10px;width:100%;padding:12px;border-radius:12px;border:none;background:var(--accent);color:#04120c;font-weight:700;font-size:14px;cursor:pointer;">💬 Enviar comentario</button>
+          <div style="margin-top:8px;font-size:12px;">O escríbenos a <a href="mailto:finlearn@creskio.com?subject=FinLearn%20-%20Comentario" style="color:var(--accent);">finlearn@creskio.com</a></div>
+          <div style="margin-top:8px;font-size:12px;"><a href="privacy.html" target="_blank" rel="noopener" style="color:var(--text3);">Privacidad y términos</a> · FinLearn es educación financiera, no asesoramiento.</div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SCREEN: PORTFOLIO (STOCK MARKET)
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-realmoney" style="overflow-y:auto;">
+      <div class="nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="nav-title">💰 Mi Dinero Real</div>
+        <div></div>
+      </div>
+      <div class="sc-body" style="padding-bottom:32px;">
+
+        <!-- HERO: gauge ring + big number + tier badge -->
+        <div style="background:linear-gradient(135deg,rgba(0,229,160,.12),rgba(0,229,160,.02));border:1px solid rgba(0,229,160,.2);border-radius:24px;padding:24px 20px 18px;margin-bottom:16px;text-align:center;">
+          <!-- Gauge ring -->
+          <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">
+            <svg viewBox="0 0 120 120" width="130" height="130">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="11"/>
+              <circle id="rm-rate-ring" cx="60" cy="60" r="50" fill="none" stroke="#00e5a0" stroke-width="11"
+                      stroke-dasharray="314" stroke-dashoffset="314"
+                      stroke-linecap="round" transform="rotate(-90 60 60)"
+                      style="transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1),stroke .4s;"/>
+            </svg>
+            <div style="position:absolute;text-align:center;line-height:1;">
+              <div id="rm-rate-lbl" style="font-family:'Syne',sans-serif;font-size:18px;font-weight:900;color:#00e5a0;">—</div>
+              <div style="font-size:9px;color:var(--text3);margin-top:2px;letter-spacing:.06em;">TASA</div>
+            </div>
+          </div>
+          <!-- Big savings amount -->
+          <div id="rm-savings-val" style="font-family:'Syne',sans-serif;font-size:52px;font-weight:900;color:var(--text1);line-height:1;letter-spacing:-.03em;">€0</div>
+          <div id="rm-savings-pct" style="font-size:13px;color:var(--text2);margin-top:6px;margin-bottom:10px;">Introduce tus datos →</div>
+          <!-- Tier badge -->
+          <div id="rm-tier-badge" style="display:none;font-size:12px;font-weight:700;padding:5px 16px;border-radius:20px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.2);color:#00e5a0;margin-bottom:4px;"></div>
+          <!-- Total strip -->
+          <div id="rm-total-strip" style="display:none;border-top:1px solid rgba(0,229,160,.12);padding-top:10px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:var(--text2);">Total ahorrado con FinLearn</span>
+            <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#00e5a0;" id="rm-total-val">€0</span>
+          </div>
+        </div>
+
+        <!-- 50/30/20 ANALYSIS -->
+        <div id="rm-503020-card" style="display:none;margin-bottom:16px;"></div>
+
+        <!-- INSIGHT -->
+        <div id="rm-insight-card" style="display:none;background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(99,102,241,.03));border:1px solid rgba(99,102,241,.25);border-radius:14px;padding:14px 16px;margin-bottom:16px;">
+          <div style="font-size:10px;color:#818cf8;font-weight:800;letter-spacing:.08em;margin-bottom:5px;">💡 INSIGHT PERSONALIZADO</div>
+          <div id="rm-insight-text" style="font-size:13px;color:var(--text1);line-height:1.55;"></div>
+        </div>
+
+        <!-- FIRE PROJECTION -->
+        <div id="rm-fire-card" style="display:none;background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(251,191,36,.02));border:1px solid rgba(251,191,36,.25);border-radius:16px;padding:18px;margin-bottom:16px;">
+          <div style="font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.1em;margin-bottom:12px;">🏝️ CAMINO A TU INDEPENDENCIA FINANCIERA</div>
+          <div style="display:flex;gap:10px;margin-bottom:12px;">
+            <div style="flex:1;background:rgba(251,191,36,.08);border-radius:12px;padding:12px 10px;">
+              <div style="font-size:10px;color:var(--text2);letter-spacing:.06em;margin-bottom:4px;">NÚMERO FIRE</div>
+              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);line-height:1;" id="rm-fire-number">—</div>
+              <div style="font-size:10px;color:var(--text3);margin-top:3px;">gastos anuales × 25</div>
+            </div>
+            <div style="flex:1;background:rgba(0,229,160,.08);border-radius:12px;padding:12px 10px;">
+              <div style="font-size:10px;color:var(--text2);letter-spacing:.06em;margin-bottom:4px;">A ESTE RITMO</div>
+              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent);line-height:1;" id="rm-fire-years">—</div>
+              <div style="font-size:10px;color:var(--text3);margin-top:3px;">al 7% rentabilidad anual</div>
+            </div>
+          </div>
+          <div id="rm-fire-tip" style="font-size:12px;color:var(--text2);line-height:1.55;padding-top:10px;border-top:1px solid rgba(251,191,36,.15);"></div>
+        </div>
+
+        <!-- EXPENSE BREAKDOWN -->
+        <div id="rm-breakdown-card" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:800;color:var(--text1);letter-spacing:.07em;margin-bottom:14px;">DESGLOSE DE GASTOS</div>
+          <div id="rm-breakdown-bars"></div>
+        </div>
+
+        <!-- HISTORY -->
+        <div id="rm-history-card" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:800;color:var(--text1);letter-spacing:.07em;margin-bottom:14px;">HISTORIAL DE AHORRO</div>
+          <div id="rm-history-bars"></div>
+        </div>
+
+        <!-- VS MES ANTERIOR -->
+        <div id="rm-comparison" style="display:none;background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(108,99,255,.02));border:1px solid rgba(108,99,255,.2);border-radius:14px;padding:14px 16px;margin-bottom:16px;">
+          <div style="font-size:10px;color:#818cf8;font-weight:800;letter-spacing:.08em;margin-bottom:5px;">VS. MES ANTERIOR</div>
+          <div id="rm-compare-text" style="font-size:14px;color:var(--text1);font-weight:600;"></div>
+        </div>
+
+        <!-- EDIT FORM (collapsible) -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:16px;overflow:hidden;">
+          <button onclick="_rmToggleEdit()" id="rm-edit-toggle" style="width:100%;padding:15px 18px;background:none;border:none;border-bottom:1px solid transparent;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--text1);">
+            <span style="font-size:13px;font-weight:700;">✏️ Actualizar datos del mes</span>
+            <span id="rm-edit-arrow" style="color:var(--text3);font-size:18px;line-height:1;transition:transform .25s;">▾</span>
+          </button>
+          <div id="rm-edit-body" style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
+            <div style="padding:0 18px 18px;">
+              <div style="font-size:11px;color:var(--text2);font-weight:700;letter-spacing:.06em;margin:14px 0 6px;">💰 INGRESOS NETOS DEL MES (€)</div>
+              <input type="number" id="rm-income" placeholder="Ej: 1800" style="width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text1);font-size:16px;box-sizing:border-box;" oninput="_rmUpdate()">
+              <div style="font-size:11px;color:var(--text2);font-weight:700;letter-spacing:.06em;margin:14px 0 8px;">🧾 GASTOS REALES (€)</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div><label style="font-size:11px;color:var(--text3);display:block;margin-bottom:3px;">🏠 Vivienda (alquiler/hipoteca/suministros)</label><input type="number" id="rm-exp-home" placeholder="0" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text1);font-size:14px;box-sizing:border-box;" oninput="_rmUpdate()"></div>
+                <div><label style="font-size:11px;color:var(--text3);display:block;margin-bottom:3px;">🛒 Comida y supermercado</label><input type="number" id="rm-exp-food" placeholder="0" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text1);font-size:14px;box-sizing:border-box;" oninput="_rmUpdate()"></div>
+                <div><label style="font-size:11px;color:var(--text3);display:block;margin-bottom:3px;">🚗 Transporte</label><input type="number" id="rm-exp-transport" placeholder="0" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text1);font-size:14px;box-sizing:border-box;" oninput="_rmUpdate()"></div>
+                <div><label style="font-size:11px;color:var(--text3);display:block;margin-bottom:3px;">🎉 Ocio y restaurantes</label><input type="number" id="rm-exp-fun" placeholder="0" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text1);font-size:14px;box-sizing:border-box;" oninput="_rmUpdate()"></div>
+                <div><label style="font-size:11px;color:var(--text3);display:block;margin-bottom:3px;">📱 Suscripciones y otros</label><input type="number" id="rm-exp-other" placeholder="0" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text1);font-size:14px;box-sizing:border-box;" oninput="_rmUpdate()"></div>
+              </div>
+              <button class="btn btn-primary btn-block" style="margin-top:18px;" onclick="_rmSaveMonth()">✓ Guardar mes</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: COMUNIDAD
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-community" style="overflow-y:auto;">
+      <div class="nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="nav-title">👥 Comunidad</div>
+        <div></div>
+      </div>
+      <div class="sc-body" style="padding-bottom:32px;">
+
+        <!-- Stats strip -->
+        <div id="community-stats" style="display:flex;gap:8px;margin-bottom:16px;"></div>
+
+        <!-- Feed completo -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 14px 4px;">
+          <div id="community-feed-full"></div>
+        </div>
+
+        <!-- Supabase CTA (si no está autenticado) -->
+        <div id="community-auth-cta" style="display:none;margin-top:16px;background:linear-gradient(135deg,rgba(0,229,160,.1),rgba(0,229,160,.03));border:1px solid rgba(0,229,160,.2);border-radius:14px;padding:18px;text-align:center;">
+          <div style="font-size:14px;font-weight:700;color:var(--text1);margin-bottom:6px;">🌐 Aparece en el feed global</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">Crea una cuenta gratuita para que tu actividad sea visible en la comunidad real de FinLearn.</div>
+          <button class="btn btn-primary" onclick="sbHandleAccountBtn()">Crear cuenta gratis</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="screen" id="s-portfolio" style="overflow-y:auto;">
+      <div class="top-nav">
+        <div class="logo">📈 Bolsa</div>
+        <div class="nav-pills">
+          <div id="mkt-real-badge" class="mkt-live-badge" style="display:none;" title="Los precios son del simulador; las subidas y bajadas de hoy son las del mercado real">📡 Sube y baja como hoy</div>
+          <div class="nav-pill xpill">💰 <span id="port-cash-nav">€0</span></div>
+        </div>
+      </div>
+      <div class="port-inner">
+        <div class="card mb16" id="donut-wrap" style="padding:16px;">
+          <div class="sec-head mb12">
+            <div class="sec-title">🥧 Composición de cartera</div>
+            <div style="font-size:10px;color:var(--text3);" id="donut-total"></div>
+          </div>
+          <div style="position:relative;height:200px;margin-bottom:12px;">
+            <canvas id="portfolio-donut"></canvas>
+            <div class="donut-empty" style="display:none;text-align:center;padding:40px 0;color:var(--text3);font-size:12px;">Sin posiciones aún. Compra activos para ver tu cartera.</div>
+          </div>
+          <div id="portfolio-donut-legend"></div>
+        </div>
+
+        <div class="port-summary">
+          <div class="port-total-label">Valor de cartera</div>
+          <div class="port-total" id="port-total-val">€0,00</div>
+          <div class="port-change-row">
+            <span class="port-change up" id="port-total-change">Compra acciones para empezar</span>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:10px;justify-content:center;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">Invertido</div>
+              <div style="font-size:13px;font-weight:600;color:var(--text);" id="port-invested-val">€0</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">Ganancias</div>
+              <div style="font-size:13px;font-weight:600;color:var(--accent);" id="port-gains-val">€0</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;">Dividendos</div>
+              <div style="font-size:13px;font-weight:600;color:var(--gold);" id="port-divs-val">€0</div>
+            </div>
+          </div>
+        </div>
+        <!-- Inflación: muestra pérdida de poder adquisitivo del efectivo (aparece tras el 1er año de juego) -->
+        <div id="port-inflation-info" style="display:none;font-size:12px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:10px 14px;margin-bottom:12px;line-height:1.5;"></div>
+        <div id="port-positions-section" style="display:none;">
+          <div class="sec-head mb10"><div class="sec-title">💼 Mis posiciones</div></div>
+          <div id="port-positions"></div>
+        </div>
+
+        <!-- ── HISTORIAL DE MOVIMIENTOS ────────────────────────── -->
+        <div class="sec-head mb8" style="margin-top:4px;">
+          <div class="sec-title">📋 Historial de movimientos</div>
+          <button class="btn btn-ghost btn-sm" onclick="toggleLedger()" style="font-size:11px;padding:4px 10px;">Ver / ocultar</button>
+        </div>
+        <div id="ledger-panel" class="card mb16" style="display:none;padding:0;">
+          <div class="ldg-toolbar">
+            <div id="ledger-summary" class="ldg-summary-row"></div>
+            <select id="ledger-filter" class="ldg-filter" onchange="renderLedger()">
+              <option value="all">Todos</option>
+              <option value="in">Entradas</option>
+              <option value="out">Salidas</option>
+              <option value="salary">Sueldo</option>
+              <option value="dividend">Dividendos</option>
+              <option value="buy">Compras bolsa</option>
+              <option value="sell">Ventas bolsa</option>
+              <option value="biz_buy">Negocios</option>
+              <option value="reward">Recompensas</option>
+              <option value="achievement">Logros</option>
+              <option value="mortgage">Hipoteca</option>
+            </select>
+            <button class="btn btn-ghost btn-sm ldg-csv-btn" onclick="downloadLedgerCSV()" title="Descargar historial como CSV">
+              📥 CSV
+            </button>
+          </div>
+          <div id="ledger-list" class="ldg-list"></div>
+        </div>
+
+        <div class="sec-head mb8"><div class="sec-title">🌍 Mercado</div></div>
+
+        <!-- ── CHART MODULE — gráfica de precio en tiempo real ──
+             chartFocusTicker controla qué activo se muestra.
+             Eliminar: borrar este bloque + MODULE: CHART en script.js + .chart-* en CSS
+        ─────────────────────────────────────────────────────── -->
+        <div class="chart-container" id="chart-container">
+          <!-- Cabecera: ticker activo + variación -->
+          <div class="chart-header">
+            <div class="chart-header-left">
+              <span class="chart-ticker-icon" id="chart-ticker-icon">🇺🇸</span>
+              <div>
+                <div class="chart-ticker-name" id="chart-ticker-name">Vanguard S&P 500</div>
+                <div class="chart-ticker-sub"  id="chart-ticker-sub">VUSA · Últimas 60 velas</div>
+              </div>
+            </div>
+            <div class="chart-header-right">
+              <div class="chart-price" id="chart-price">—</div>
+              <div class="chart-pct"   id="chart-pct">—</div>
+            </div>
+          </div>
+          <!-- Canvas Chart.js -->
+          <div class="chart-canvas-wrap">
+            <canvas id="marketChart"></canvas>
+          </div>
+          <!-- Selector rápido de activos destacados -->
+          <div class="chart-quick-tickers" id="chart-quick-tickers">
+            <!-- Populated by CHART.renderQuickTickers() -->
+          </div>
+        </div>
+
+        <div class="stocks-tabs">
+          <div class="stab active" onclick="filterStocks('all',this)">Todos</div>
+          <div class="stab" onclick="filterStocks('usa',this)">🇺🇸 EE.UU.</div>
+          <div class="stab" onclick="filterStocks('ibex',this)">🇪🇸 IBEX</div>
+          <div class="stab" onclick="filterStocks('europe',this)">🇪🇺 Europa</div>
+          <div class="stab" onclick="filterStocks('etf',this)">ETFs</div>
+          <div class="stab" onclick="filterStocks('crypto',this)">Crypto</div>
+          <div class="stab" onclick="filterStocks('commodity',this)">🥇 Oro</div>
+        </div>
+        <div id="stock-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: BUSINESS
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-business">
+      <div class="top-nav">
+        <div class="logo">🏪 Negocios</div>
+        <div class="nav-pills">
+          <div class="nav-pill xpill" id="biz-cash-pill">💰 €5.000</div>
+        </div>
+      </div>
+      <div class="biz-inner">
+        <div class="biz-cashflow">
+          <div class="biz-cf-label">Flujo de caja mensual</div>
+          <div class="biz-cf-val" id="biz-total-cashflow">€0/mes</div>
+          <div class="biz-cf-sub" id="biz-cf-sub">Adquiere negocios para generar ingresos pasivos</div>
+          <div class="biz-cf-grid">
+            <div class="bcg-box"><div class="bcg-label">INGRESOS BRUTOS</div><div class="bcg-val" style="color:var(--gain);" id="biz-gross">€0</div></div>
+            <div class="bcg-box"><div class="bcg-label">GASTOS OPERATIVOS</div><div class="bcg-val" style="color:var(--loss);" id="biz-expenses">€0</div></div>
+            <div class="bcg-box"><div class="bcg-label">NEGOCIOS ACTIVOS</div><div class="bcg-val" style="color:var(--gold);" id="biz-count">0</div></div>
+            <div class="bcg-box"><div class="bcg-label">EFECTIVO</div><div class="bcg-val" style="color:var(--accent2);" id="biz-cash-display">€5.000</div></div>
+          </div>
+        </div>
+        <!-- Career hint — cambia de carrera para desbloquear negocios premium -->
+        <div class="biz-career-hint">
+          <div class="bch-icon">💼</div>
+          <div class="bch-text">Sube de carrera en el <strong>Simulador de vida</strong> para desbloquear negocios de mayor ROI</div>
+          <button class="btn btn-sm btn-secondary" onclick="goTo('life')" style="flex-shrink:0;font-size:11px;">Cambiar →</button>
+        </div>
+        <div id="my-businesses-section" style="display:none;">
+          <div class="sec-head mb10"><div class="sec-title">🏆 Mis negocios activos</div></div>
+          <div id="my-businesses-list"></div>
+        </div>
+        <div class="sec-head mb10"><div class="sec-title">🛒 Marketplace de negocios</div></div>
+        <div id="businesses-list"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: LIFE SIMULATOR
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-life">
+      <div class="top-nav">
+        <div class="logo">🌱 Simulador de vida</div>
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      </div>
+      <div class="life-inner">
+        <div class="life-header">
+          <div class="life-age-row">
+            <div class="life-avatar-big" id="life-avatar-big">🌱</div>
+            <div class="life-profile">
+              <div class="life-name" id="life-name">Tu nombre</div>
+              <div class="life-age" id="life-age-label">Edad: 25 años</div>
+              <div class="life-stage" id="life-stage-label">🌱 APRENDIZ</div>
+            </div>
+          </div>
+          <div class="life-stats-grid">
+            <div class="ls-box"><div class="ls-val" id="ls-age" style="color:var(--accent4);">25</div><div class="ls-lab">Edad</div></div>
+            <div class="ls-box"><div class="ls-val" id="ls-net-worth" style="color:var(--gold);">€0</div><div class="ls-lab">Patrimonio</div></div>
+            <div class="ls-box"><div class="ls-val" id="ls-monthly-net" style="color:var(--accent);">€0</div><div class="ls-lab">Ahorro/mes</div></div>
+            <div class="ls-box"><div class="ls-val" id="ls-happiness" style="color:var(--accent3);">😊</div><div class="ls-lab">Bienestar</div></div>
+          </div>
+        </div>
+
+        <!-- ★ TARJETA DE CARRERA — rellena por renderCareerCard() -->
+        <div class="sec-head mb8" style="margin-top:4px;">
+          <div class="sec-title">💼 Tu carrera</div>
+          <div style="font-size:11px;color:var(--text2);">Afecta a tu sueldo, gastos y negocios disponibles</div>
+        </div>
+        <div id="career-card" class="card mb16">
+          <!-- populated by renderCareerCard() -->
+          <div style="color:var(--text3);font-size:13px;">Cargando...</div>
+        </div>
+        <div class="sec-head mb10"><div class="sec-title">📊 Flujo mensual</div></div>
+        <div class="monthly-flow" id="life-monthly-flow"></div>
+        <!-- ── HIPOTECA ─────────────────────────────────────── -->
+        <div class="sec-head mb10" style="margin-top:4px;">
+          <div class="sec-title">🏠 Mi Hipoteca</div>
+          <button class="btn btn-sm btn-ghost" id="mortgage-apply-btn" onclick="openMortgageModal()" style="font-size:11px;">+ Solicitar</button>
+        </div>
+        <div id="mortgage-panel" class="card mb16"></div>
+        <!-- F12: Simulador avanzado de hipoteca -->
+        <button class="ms-entry-btn mb16" onclick="openMortgageSimulator()">
+          <span style="font-size:20px;">&#x1F4CA;</span>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--text1);">Simulador interactivo de hipoteca</div>
+            <div style="font-size:10px;color:var(--text2);">Sliders · Gr&#xE1;fica amortizaci&#xF3;n · Ahorro anticipado</div>
+          </div>
+          <span style="color:var(--text3);margin-left:auto;">&#x2192;</span>
+        </button>
+
+        <div class="sec-head mb10" style="margin-top:4px;">
+          <div class="sec-title">🎭 Decisiones de vida</div>
+          <div style="font-size:11px;color:var(--text2);">Cada decisión cambia tu trayectoria financiera</div>
+        </div>
+        <div id="life-events-list"></div>
+        <div class="sec-head mb10" style="margin-top:4px;"><div class="sec-title">📅 Tu historia</div></div>
+        <div class="life-timeline" id="life-timeline">
+          <div class="lt-event">
+            <div class="lt-dot"></div>
+            <div class="lt-title">Empezaste en FinLearn</div>
+            <div class="lt-age">Edad 25</div>
+            <div class="lt-impact">El mejor momento para empezar es hoy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MODULE: FL_FutureScreen — Pantalla Mi Futuro
+         Acceso: botón inyectado por FL_injectFutureButton() en perfil.
+         Eliminar sin romper nada: borrar este bloque + botón de perfil.
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-future">
+      <div class="top-nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="logo">🔮 Mi Futuro</div>
+        <div style="width:36px;"></div><!-- spacer para centrar logo -->
+      </div>
+      <div style="padding:16px 16px 80px;" id="fl-future-content">
+<!-- ══ FIRE CALCULATOR ══════════════════════════════════ -->
+        <div class="card mb16">
+          <div class="sec-head mb12">
+            <div class="sec-title">🔥 Calculadora FIRE</div>
+            <div style="font-size:10px;color:var(--text3);">Regla del 4% · 25× gastos anuales</div>
+          </div>
+
+          <div class="fire-number-banner">
+            <div class="fire-nb-label">Tu número FIRE</div>
+            <div class="fire-nb-val" id="fire-number-display">€0</div>
+            <div class="fire-nb-sub" id="fire-motivation">Calcula cuándo puedes jubilarte</div>
+          </div>
+
+          <div class="fire-result-row">
+            <div class="fire-stat"><div class="fire-stat-val g" id="fire-years-display">—</div><div class="fire-stat-lab">Años hasta FIRE</div></div>
+            <div class="fire-stat"><div class="fire-stat-val" id="fire-age-display">—</div><div class="fire-stat-lab">Edad de jubilación</div></div>
+            <div class="fire-stat"><div class="fire-stat-val gold" id="fire-savings-rate">—</div><div class="fire-stat-lab">Tasa de ahorro</div></div>
+          </div>
+
+          <div style="margin:12px 0 4px;font-size:11px;color:var(--text3);">Progreso hacia FIRE</div>
+          <div class="pbar thick mb4"><div class="pbar-fill" id="fire-progress-bar" style="width:0%;background:linear-gradient(90deg,#f0b429,#00e5a0);"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:14px;">
+            <span id="fire-current">€0 actual</span>
+            <span id="fire-progress-pct">0%</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gastos mensuales (€)</label>
+            <input type="number" id="fire-expenses" class="form-input" value="2000" min="500" max="10000" step="100" oninput="renderFireCalc()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inversión mensual (€)</label>
+            <input type="number" id="fire-monthly-inv" class="form-input" value="500" min="50" max="5000" step="50" oninput="renderFireCalc()">
+          </div>
+          <div class="form-group mb4">
+            <label class="form-label">Retorno anual esperado (%)</label>
+            <input type="range" id="fire-return" class="proj-slider" min="4" max="12" value="7" step="0.5" oninput="renderFireCalc()">
+            <div style="text-align:center;font-size:12px;font-weight:700;margin-top:4px;" id="fire-return-lbl">7%</div>
+          </div>
+
+          <div class="fire-tip" id="fire-extra-100">—</div>
+        </div>
+
+        <!-- ══ WHAT IF SIMULATOR ═════════════════════════════════ -->
+        <div class="card mb16">
+          <div class="sec-head mb12">
+            <div class="sec-title">⏰ ¿Y si hubieras invertido?</div>
+            <div style="font-size:10px;color:var(--text3);">Retornos reales S&P 500 históricos</div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <div style="flex:1;">
+              <label class="form-label">€/mes</label>
+              <input type="number" id="wi-monthly" class="form-input" value="200" min="50" max="2000" step="50" oninput="renderWhatIfChart()">
+            </div>
+            <div style="flex:1;">
+              <label class="form-label">Desde el año</label>
+              <select id="wi-start" class="form-input" onchange="renderWhatIfChart()">
+                <option value="1990">1990</option>
+                <option value="1995">1995</option>
+                <option value="2000" selected>2000</option>
+                <option value="2005">2005</option>
+                <option value="2010">2010</option>
+                <option value="2015">2015</option>
+                <option value="2020">2020</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="position:relative;height:220px;margin-bottom:14px;">
+            <canvas id="whatif-chart"></canvas>
+          </div>
+
+          <div class="wi-stats-grid">
+            <div class="wi-stat">
+              <div class="wi-stat-lab">Aportado total</div>
+              <div class="wi-stat-val" id="wi-invested-total">€0</div>
+            </div>
+            <div class="wi-stat wi-stat-main">
+              <div class="wi-stat-lab">📈 Con S&P 500</div>
+              <div class="wi-stat-val g" id="wi-sp500-final">€0</div>
+            </div>
+            <div class="wi-stat">
+              <div class="wi-stat-lab">🛏️ Bajo el colchón</div>
+              <div class="wi-stat-val muted" id="wi-mattress-final">€0</div>
+            </div>
+            <div class="wi-stat wi-stat-main">
+              <div class="wi-stat-lab">Multiplicador</div>
+              <div class="wi-stat-val gold" id="wi-multiplier">×</div>
+            </div>
+          </div>
+
+          <div class="wi-diff-banner">
+            <span style="font-size:12px;color:var(--text2);">Diferencia:</span>
+            <span id="wi-diff" style="font-weight:800;color:#00e5a0;">+€0</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="shareWhatIf()" style="margin-top:14px;">
+            📸 Compartir en Instagram
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         SCREEN: COMPARADOR DE ESTILOS DE VIDA
+    ══════════════════════════════════════ -->
+    <div class="screen" id="s-lifestyle">
+      <div class="top-nav">
+        <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="logo">📊 Estilos de Vida</div>
+        <div style="width:36px;"></div>
+      </div>
+      <div class="lifestyle-inner">
+        <div class="lsc-intro">
+          <div class="lsc-intro-title">¿Cuánto vale tu estilo de vida?</div>
+          <div class="lsc-intro-sub">Mismo sueldo. Misma vida. Tres caminos radicalmente distintos.</div>
+        </div>
+        <div class="lsc-summary" id="lsc-summary"><div class="lsc-loading">Calculando perfiles…</div></div>
+        <div class="card mb16">
+          <div class="sec-head mb12">
+            <div class="sec-title">📈 Patrimonio a 30 años</div>
+            <div style="font-size:10px;color:var(--text3);">Con tu sueldo actual · 7% anual</div>
+          </div>
+          <div style="position:relative;height:260px;"><canvas id="lifestyle-chart"></canvas></div>
+        </div>
+        <div class="card mb16">
+          <div class="sec-head mb12"><div class="sec-title">📋 Tabla comparativa</div></div>
+          <div id="lsc-table" style="overflow-x:auto;"></div>
+        </div>
+        <div class="card mb16" id="lsc-whatif"><div class="lsc-loading">Cargando…</div></div>
+        <div class="card mb16" id="lsc-happiness"><div class="lsc-loading">Cargando…</div></div>
+        <div class="card mb16">
+          <div class="sec-head mb12">
+            <div class="sec-title">🧭 Decisiones que te diferencian</div>
+            <div style="font-size:10px;color:var(--text3);">Mismo sueldo, distinta vida</div>
+          </div>
+          <div id="lsc-decisions"></div>
+        </div>
+        <div class="lsc-lesson-card mb16">
+          <div class="lsc-lesson-icon">💡</div>
+          <div class="lsc-lesson-text">
+            <strong>No existe el estilo de vida correcto.</strong> Existen <em>consecuencias</em> de cada decisión.
+            El consumista disfruta más hoy pero depende de la pensión. El FIRE sacrifica presente por libertad futura.
+            El camino óptimo es el que puedes mantener 20 años sin agotarte. <strong>La constancia bate a la intensidad.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div><!-- /screens -->
+
+<!-- ══════════════════════════════════════
+     SCREEN: ESTADÍSTICAS PERSONALES
+     Accesible desde s-profile via goTo('stats')
+══════════════════════════════════════ -->
+<div class="screen" id="s-stats">
+  <div class="top-nav">
+    <button class="nav-back" onclick="if(typeof SFX!=='undefined')SFX.back();goTo('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="logo">Mis Estadísticas</div>
+    <div style="width:80px;"></div>
+  </div>
+  <div class="stats-inner">
+
+    <!-- Cards resumen 3×2 -->
+    <div class="stats-cards-grid">
+      <div class="stat-card">
+        <div class="stat-card-icon">📅</div>
+        <div class="stat-card-val" id="stat-days-val">—</div>
+        <div class="stat-card-lab">Días jugados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">⚡</div>
+        <div class="stat-card-val" id="stat-xp-val">—</div>
+        <div class="stat-card-lab">XP total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">📚</div>
+        <div class="stat-card-val" id="stat-mods-val">—</div>
+        <div class="stat-card-lab">Módulos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🏆</div>
+        <div class="stat-card-val" id="stat-missions-val">—</div>
+        <div class="stat-card-lab">Misiones ✓</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🏅</div>
+        <div class="stat-card-val" id="stat-achs-val">—</div>
+        <div class="stat-card-lab">Logros</div>
+      </div>
+      <div class="stat-card stat-card-fire">
+        <div class="stat-card-icon">🔥</div>
+        <div class="stat-card-val" id="stat-streak-val">—</div>
+        <div class="stat-card-lab">Racha</div>
+      </div>
+    </div>
+
+    <!-- Racha actual vs récord -->
+    <div class="card mb16">
+      <div class="h3 mb14">🔥 Racha — Actual vs Récord</div>
+      <div class="streak-compare-row">
+        <div class="streak-compare-side">
+          <div class="sc-val" id="stats-streak-current">0</div>
+          <div class="sc-lab">Actual</div>
+        </div>
+        <div class="streak-compare-center">
+          <div class="streak-compare-bar">
+            <div class="streak-compare-fill" id="stats-streak-fill" style="width:50%;"></div>
+          </div>
+          <div class="sc-vs">VS</div>
+        </div>
+        <div class="streak-compare-side streak-compare-right">
+          <div class="sc-val sc-val-gold" id="stats-streak-max">0</div>
+          <div class="sc-lab">Récord</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Módulos completados: barra de progreso visual -->
+    <div class="card mb16">
+      <div class="stats-chart-head">
+        <div class="h3">📚 Progreso de módulos</div>
+        <div class="stats-chart-sub" id="st-mods-sub">0 de 0 completados</div>
+      </div>
+      <div class="st-mods-bar-wrap">
+        <div class="st-mods-bar-bg">
+          <div class="st-mods-bar-fill" id="st-mods-fill" style="width:0%"></div>
+        </div>
+        <div class="st-mods-pct" id="st-mods-pct">0%</div>
+      </div>
+      <div class="st-mods-dots" id="st-mods-dots"></div>
+    </div>
+
+    <!-- XP semanal — barras SVG puro -->
+    <div class="card mb16">
+      <div class="stats-chart-head">
+        <div class="h3">⚡ XP por semana</div>
+        <div class="stats-chart-sub">Últimas 8 semanas</div>
+      </div>
+      <div id="st-xp-svg-wrap" class="st-svg-wrap"></div>
+    </div>
+
+    <!-- Heatmap 90 días — cuadrícula SVG -->
+    <div class="card mb16">
+      <div class="stats-chart-head">
+        <div class="h3">📆 Actividad — últimos 90 días</div>
+        <div class="stats-chart-sub">Verde = día activo</div>
+      </div>
+      <div id="st-heatmap-wrap" class="st-heatmap-outer"></div>
+    </div>
+
+    <!-- Tus marcas (antes: comparativa con medias inventadas) -->
+    <div class="card mb16" id="st-compare-card">
+      <div class="h3 mb14">🏅 Tus marcas</div>
+      <div id="st-compare-rows"></div>
+    </div>
+
+    <!-- Evolución del patrimonio SVG -->
+    <div class="card mb16">
+      <div class="stats-chart-head">
+        <div class="h3">💰 Evolución del patrimonio</div>
+        <div class="stats-chart-sub">Historial diario</div>
+      </div>
+      <div id="st-patrimony-svg-wrap" class="st-svg-wrap"></div>
+    </div>
+
+  </div><!-- /stats-inner -->
+</div>
+
+  <nav id="bottom-nav" class="hidden">
+    <button class="bn-item" id="bn-home"      onclick="goTo('home')">      <span class="bn-icon">🏠</span>Inicio</button>
+    <button class="bn-item" id="bn-guides"    onclick="goTo('guides')">    <span class="bn-icon">📖</span>Aprende</button>
+    <button class="bn-item" id="bn-realmoney" onclick="goTo('realmoney')"><span class="bn-icon">💰</span>Mi Dinero</button>
+    <button class="bn-item" id="bn-tools"     onclick="goTo('tools')">     <span class="bn-icon">🧮</span>Calculadoras</button>
+    <button class="bn-item" id="bn-profile"   onclick="goTo('profile')">   <span class="bn-icon" style="position:relative;">👤<span id="ach-badge" style="display:none;position:absolute;top:-4px;right:-6px;width:10px;height:10px;border-radius:50%;background:#ef4444;border:2px solid var(--bg);"></span></span>Perfil</button>
+  </nav>
+
+  <!-- FinAI FAB — botón flotante tipo WhatsApp -->
+  <button id="finai-fab" onclick="AI_COACH.askQuestion()"
+    style="display:none;"
+    title="Pregunta a FinAI">
+    <span class="fab-icon">🤖</span>
+    <span class="fab-label">FinAI</span>
+  </button>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+<!-- Celebration -->
+<div class="modal-bg" id="m-cel">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-cel')">✕</button>
+    <div id="cel-emoji" style="font-size:90px;text-align:center;margin-bottom:10px;animation:celPop .5s cubic-bezier(.34,1.56,.64,1),celFloat 3s ease-in-out 0.5s infinite alternate;">⚡</div>
+    <div class="h2 text-center mb4" id="cel-title">¡Módulo completado!</div>
+    <div style="font-size:13px;color:var(--text2);text-align:center;margin-bottom:12px;" id="cel-desc">Estás avanzando hacia tu libertad financiera.</div>
+    <div class="cel-stats" id="cel-stats">
+      <div class="cel-stat"><div class="cel-val" id="cel-xp">+150 XP</div><div class="cel-lab">Ganados</div></div>
+      <div class="cel-stat"><div class="cel-val" id="cel-streak">🔥0</div><div class="cel-lab">Racha</div></div>
+      <div class="cel-stat"><div class="cel-val" id="cel-rank">Top —%</div><div class="cel-lab">En tu liga</div></div>
+    </div>
+    <div id="cel-quiz-stats" style="display:none;text-align:center;margin-bottom:12px;"></div>
+    <div id="cel-real-action" style="display:none;margin:0 0 12px;padding:14px 16px;background:linear-gradient(135deg,rgba(245,166,35,.1),rgba(245,166,35,.03));border:1px solid rgba(245,166,35,.3);border-radius:14px;">
+      <div style="font-size:10px;color:#f5a623;font-weight:800;letter-spacing:.1em;margin-bottom:7px;">🎯 APLÍCALO AHORA</div>
+      <div id="cel-ra-text" style="font-size:13px;color:var(--text1);line-height:1.55;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button id="cel-ra-btn" onclick="_celRaMarkDone()" style="flex:1;padding:10px;background:linear-gradient(90deg,#f5a623,#f5c842);border:none;color:#0a0c14;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;">✅ Ya lo hice · +25 XP</button>
+        <button onclick="document.getElementById('cel-real-action').style.display='none'" style="padding:10px 14px;background:transparent;border:1px solid var(--border2);color:var(--text3);border-radius:10px;font-size:11px;cursor:pointer;white-space:nowrap;">Más tarde</button>
+      </div>
+    </div>
+    <button id="cel-simulator-btn" class="btn btn-block mb8" style="display:none;background:linear-gradient(135deg,#1a1f3a,#1e2645);border:1px solid rgba(0,229,160,.35);color:#00e5a0;font-weight:800;" onclick=""></button>
+    <button id="cel-next-mod-btn" class="btn btn-primary btn-block mb8" style="display:none;" onclick="">⚡ Siguiente módulo →</button>
+    <button class="btn btn-cert btn-block mb8" id="btn-gen-cert" style="display:none;" onclick="DynCert.generate()">
+      <span>📜 Generar Certificado Oficial</span>
+      <span class="btn-cert-shine"></span>
+    </button>
+    <button class="btn btn-share-card btn-block mb8" id="cel-share-btn" style="display:none;" onclick="">
+      📸 Compartir mi logro
+    </button>
+    <div class="share-row mb8">
+      <button class="btn btn-tw btn-sm" style="flex:1;" onclick="quickShare('twitter')">🐦 X/Twitter</button>
+      <button class="btn btn-wa btn-sm" style="flex:1;" onclick="quickShare('whatsapp')">💬 WhatsApp</button>
+    </div>
+    <button class="btn btn-ghost btn-block btn-sm mb4" onclick="goToCertificate()">🏆 Ver mi certificado</button>
+    <button class="btn btn-ghost btn-block btn-sm" onclick="closeModal('m-cel');goTo('home')">Seguir aprendiendo</button>
+  </div>
+</div>
+
+<!-- P4-B: Modal de subida de título de rango -->
+<div class="modal-bg" id="m-title-upgrade">
+  <div class="modal ttu-modal">
+    <button class="modal-close" onclick="closeModal('m-title-upgrade')">✕</button>
+    <div class="ttu-stars">✦ ✦ ✦</div>
+    <div class="ttu-badge" id="ttu-badge">
+      <div class="ttu-icon" id="ttu-icon">🏆</div>
+    </div>
+    <div class="ttu-label">NUEVO RANGO DESBLOQUEADO</div>
+    <div class="ttu-title" id="ttu-title">Maestro FinLearn</div>
+    <div class="ttu-desc" id="ttu-desc">Has alcanzado un nuevo nivel de conocimiento financiero.</div>
+    <div class="ttu-next" id="ttu-next"></div>
+    <button class="btn btn-primary btn-block mt12" onclick="closeModal('m-title-upgrade')">¡Genial! Seguir aprendiendo</button>
+    <button class="btn btn-ghost btn-block btn-sm mt4" onclick="closeModal('m-title-upgrade');goTo('profile')">Ver mi perfil</button>
+  </div>
+</div>
+
+<!-- P4-D: Carta de personaje -->
+<div class="modal-bg" id="m-char-card">
+  <div class="modal cc-modal">
+    <button class="modal-close" onclick="closeModal('m-char-card')">✕</button>
+    <div id="char-card-inner" class="cc-card"></div>
+    <div class="cc-actions mt12">
+      <button class="btn btn-primary" style="flex:1;" onclick="shareCharCard()">📤 Compartir mi carta</button>
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('m-char-card')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Challenge modal -->
+<div class="modal-bg" id="m-challenge">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-challenge')">✕</button>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:48px;margin-bottom:10px;">🔥</div>
+      <div class="h2 mb4">Reto de 7 días</div>
+      <div style="font-size:13px;color:var(--text2);">Completa al menos 1 lección al día durante 7 días consecutivos</div>
+    </div>
+    <div class="chal-reward"><div class="cr-icon">🎯</div><div class="cr-info"><div class="cr-title">1 lección por día</div><div class="cr-sub">Mínimo 10 minutos diarios</div></div><div class="tag tag-green">+500 XP</div></div>
+    <div class="chal-reward"><div class="cr-icon">👥</div><div class="cr-info"><div class="cr-title">Reto de la semana</div><div class="cr-sub">Completalo antes del domingo</div></div><div class="tag tag-orange">ACTIVO</div></div>
+    <div class="chal-reward"><div class="cr-icon">🏆</div><div class="cr-info"><div class="cr-title">Premio al ganador</div><div class="cr-sub">Badge "7-Day Legend" + 1.500 XP</div></div><div class="tag tag-gold">Top 1</div></div>
+    <div class="chal-reward" style="margin-top:4px;"><div class="cr-icon">⚠️</div><div class="cr-info"><div class="cr-title" style="color:var(--danger);">Si rompes la racha...</div><div class="cr-sub">Perderás todo el progreso acumulado en el reto</div></div></div>
+    <button class="btn btn-fire btn-block" style="margin-top:16px;" onclick="joinChallenge()">🔥 ¡Me apunto!</button>
+  </div>
+</div>
+
+<!-- Avatar picker modal -->
+<div class="modal-bg" id="m-avatar">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-avatar')">✕</button>
+    <div class="h3 mb4">Cambia tu avatar</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:16px;">Tu avatar evoluciona con tu nivel. Desbloquea más al avanzar.</div>
+    <div class="av-grid">
+      <div class="av-opt" onclick="pickAvatar2('🌱','Novato')"><img class="av-sprite" data-sprite="novato" src="icons/Sprites/novato.png?v=2" alt=""><span class="av-nm">Novato</span></div>
+      <div class="av-opt" onclick="pickAvatar2('🦊','Estratega')"><img class="av-sprite" data-sprite="estratega" src="icons/Sprites/estratega.png?v=2" alt=""><span class="av-nm">Estratega</span></div>
+      <div class="av-opt" onclick="pickAvatar2('🦅','Visionario')"><img class="av-sprite" data-sprite="visionario" src="icons/Sprites/visionario.png?v=2" alt=""><span class="av-nm">Visionario</span></div>
+      <div class="av-opt" onclick="pickAvatar2('💎','Cristal')"><img class="av-sprite" data-sprite="cristal" src="icons/Sprites/cristal.png?v=2" alt=""><span class="av-nm">Cristal</span></div>
+      <div class="av-opt" onclick="pickAvatar2('🔥','Llama')"><img class="av-sprite" data-sprite="llama" src="icons/Sprites/llama.png?v=2" alt=""><span class="av-nm">Llama</span></div>
+      <div class="av-opt" onclick="pickAvatar2('🚀','Cohete')"><img class="av-sprite" data-sprite="cohete" src="icons/Sprites/cohete.png?v=2" alt=""><span class="av-nm">Cohete</span></div>
+      <div class="av-opt" onclick="pickAvatar2('⚡','Rayo')"><img class="av-sprite" data-sprite="rayo" src="icons/Sprites/rayo.png?v=2" alt=""><span class="av-nm">Rayo</span></div>
+      <div class="av-opt" onclick="pickAvatar2('🐉','Dragón')"><img class="av-sprite" data-sprite="dragon" src="icons/Sprites/dragon.png?v=2" alt=""><span class="av-nm">Dragón</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Chest Reward Modal -->
+<div class="modal-bg" id="m-chest">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-close" onclick="closeModal('m-chest')">✕</button>
+    <div class="chest-modal-inner">
+      <span class="chest-emoji" id="chest-emoji">🎁</span>
+      <div class="chest-shine" id="chest-title">¡Cofre encontrado!</div>
+      <div class="chest-sub" id="chest-sub">Has desbloqueado una recompensa especial</div>
+      <div class="reward-reveal" id="reward-reveal">
+        <div class="rr-icon" id="rr-icon">🎁</div>
+        <div class="rr-name" id="rr-name">Recompensa</div>
+        <div class="rr-desc" id="rr-desc">Descripción</div>
+        <div class="rr-xp" id="rr-xp">+0 XP</div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="closeModal('m-chest')">🚀 ¡Genial, gracias!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mega Boost Modal -->
+<div class="modal-bg" id="m-mega">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-close" onclick="closeModal('m-mega')">✕</button>
+    <div style="font-size:72px;margin-bottom:12px;animation:chestBounce .6s cubic-bezier(.34,1.56,.64,1);">⚡</div>
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:26px;background:linear-gradient(135deg,var(--gold),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;" id="mega-title">¡MEGA BOOST x2!</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:20px;">Probabilidad: 2% · ¡Eres el elegido de hoy!</div>
+    <div style="background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(255,107,53,.08));border:2px solid var(--gold);border-radius:16px;padding:24px;margin-bottom:20px;">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:48px;color:var(--gold);" id="mega-xp">+600 XP</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:6px;">XP multiplicado × 2 en esta acción 🎯</div>
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">Un golpe de suerte. Aprovéchalo mientras dure.</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-tw btn-sm" style="flex:1;" onclick="toast('🐦 ¡Compartido!','Tu boost ya es viral','t-social');closeModal('m-mega')">🐦 Tweet</button>
+      <button class="btn btn-wa btn-sm" style="flex:1;" onclick="closeModal('m-mega')">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Viral Share Modal -->
+<div class="modal-bg" id="m-viral">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-viral')">✕</button>
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:36px;margin-bottom:8px;" id="viral-event-icon">🎉</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:4px;" id="viral-event-title">¡Nuevo hito alcanzado!</div>
+      <div style="font-size:13px;color:var(--text2);" id="viral-event-sub">Comparte este momento con tu comunidad</div>
+    </div>
+    <div class="viral-card-preview" id="viral-card-preview">
+      <div class="vcp-orb1"></div><div class="vcp-orb2"></div>
+      <div class="vcp-logo">FinLearn</div>
+      <div class="vcp-user" id="vcp-user">Alex G.</div>
+      <div class="vcp-stage" id="vcp-stage">Nivel 1 · Aprendiz</div>
+      <div class="vcp-stats">
+        <div class="vcp-stat"><div class="vcp-stat-val" id="vcp-patrimony">€0</div><div class="vcp-stat-lab">Patrimonio</div></div>
+        <div class="vcp-stat"><div class="vcp-stat-val" id="vcp-days">0d</div><div class="vcp-stat-lab">Activo</div></div>
+        <div class="vcp-stat"><div class="vcp-stat-val" id="vcp-streak">🔥0</div><div class="vcp-stat-lab">Racha</div></div>
+      </div>
+      <div class="vcp-quote">"Estoy mejorando mis finanzas cada día con FinLearn. <span id="vcp-quote-extra">Cada lección me acerca más a mi libertad financiera.</span>"</div>
+    </div>
+    <div class="viral-share-btns">
+      <button class="btn btn-share-tw btn-block" onclick="doShare('twitter')">🐦 Compartir en X / Twitter</button>
+      <button class="btn btn-share-wa btn-block" onclick="doShare('whatsapp')">💬 Compartir en WhatsApp</button>
+      <button class="btn btn-share-li btn-block" onclick="doShare('linkedin')">💼 Compartir en LinkedIn</button>
+      <button class="btn btn-share-copy btn-block btn-sm" onclick="doCopyLink()">🔗 Copiar enlace</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Detail Modal -->
+<div class="modal-bg" id="m-stock">
+  <div class="modal" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('m-stock')">✕</button>
+    <div class="stock-detail-header">
+      <div class="sdh-logo" id="sdh-logo">🍎</div>
+      <div class="sdh-info">
+        <div class="sdh-name" id="sdh-name">Apple Inc.</div>
+        <div class="sdh-ticker" id="sdh-ticker">AAPL · NASDAQ</div>
+      </div>
+      <div class="sdh-right">
+        <div class="sdh-price" id="sdh-price">€182,50</div>
+        <div class="sc-pct up" id="sdh-pct">+1,2%</div>
+      </div>
+    </div>
+    <!-- Mini chart -->
+    <div class="mini-chart" id="sdh-chart"></div>
+    <!-- Metrics -->
+    <div id="sdh-pos-info" style="display:none;margin-bottom:8px;"></div>
+    <div class="stock-metrics" id="sdh-metrics"></div>
+    <!-- Compound interest projection (rendered by JS when position owned) -->
+    <div id="sdh-compound-panel"></div>
+    <!-- Dividend info if applicable -->
+    <div id="sdh-dividend-row" style="margin-bottom:12px;display:none;">
+      <span class="div-badge">💰 Dividendo: <span id="sdh-div-yield">--</span> anual · Pago trimestral</span>
+    </div>
+    <!-- Buy/Sell -->
+    <div style="margin-bottom:8px;font-size:12px;color:var(--text2);">Cantidad de acciones</div>
+    <div class="buy-sell-row">
+      <div style="text-align:center;">
+        <div class="qty-control" style="justify-content:center;">
+          <button class="qty-btn" id="stock-qty-minus" onclick="changeQty(-1)">−</button>
+          <input type="number" class="qty-num qty-input" id="stock-qty" min="1" value="1" oninput="GAME.stockQty=Math.max(1,parseInt(this.value)||1);updateQtyDisplay()">
+          <button class="qty-btn" id="stock-qty-plus" onclick="changeQty(1)">+</button>
+        </div>
+        <div class="qty-total" id="stock-total">Total: €182,50</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <button class="btn btn-primary btn-sm" id="btn-buy-stock" onclick="executeBuy()">🟢 Comprar</button>
+        <button class="btn btn-danger btn-sm" id="btn-sell-stock" onclick="executeSell()" style="display:none;">🔴 Vender</button>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--text3);text-align:center;">
+      Capital disponible: <span id="sdh-cash-avail" style="color:var(--accent);">€0</span>
+    </div>
+  </div>
+</div>
+
+<!-- Business Detail Modal -->
+<div class="modal-bg" id="m-biz">
+  <div class="modal" style="max-width:460px;">
+    <button class="modal-close" onclick="closeModal('m-biz')">✕</button>
+    <div class="biz-detail-img" id="bdm-icon">☕</div>
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:20px;" id="bdm-name">Cafetería</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px;" id="bdm-desc">Descripción</div>
+    </div>
+    <div class="biz-metrics-grid" id="bdm-metrics"></div>
+    <div id="bdm-upgrades-section">
+      <div style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:8px;">Mejoras disponibles</div>
+      <div id="bdm-upgrades"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="btn btn-gold btn-block" id="btn-acquire-biz" onclick="executeBizAcquire()">💰 Adquirir</button>
+      <button class="btn btn-danger btn-block" id="btn-sell-biz" onclick="executeBizSell()" style="display:none;">📤 Vender</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: CISNE NEGRO — Evento de crisis de mercado
+     Aparece cuando la inflación anual dispara el 2% de probabilidad.
+     El jugador debe decidir: mantener (decisión históricamente correcta)
+     o vender en pánico (realiza pérdidas permanentes).
+══════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="m-crisis">
+  <div class="modal" style="max-width:380px;">
+    <div class="crisis-icon" id="crisis-icon">🦢</div>
+    <div class="crisis-title">⚡ CISNE NEGRO</div>
+    <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--loss);text-align:center;letter-spacing:.08em;margin-bottom:10px;" id="crisis-event-name">Crisis de mercado</div>
+    <div class="crisis-subtitle" id="crisis-context">El mercado experimenta una corrección severa.</div>
+
+    <!-- Impacto numérico en 3 cajas -->
+    <div class="crisis-impact-grid">
+      <div class="cig-box">
+        <div class="cig-val" id="crisis-drop">--</div>
+        <div class="cig-label">Caída del mercado</div>
+      </div>
+      <div class="cig-box">
+        <div class="cig-val" id="crisis-loss-eur">--</div>
+        <div class="cig-label">Impacto en tu cartera</div>
+      </div>
+      <div class="cig-box">
+        <div class="cig-val" id="crisis-port-now" style="color:var(--gold);">--</div>
+        <div class="cig-label">Valor actual</div>
+      </div>
+    </div>
+
+    <!-- Lección histórica -->
+    <div class="crisis-lesson" id="crisis-lesson"></div>
+
+    <!-- Referencia histórica -->
+    <div style="font-size:11px;color:var(--text3);text-align:center;margin-bottom:16px;">
+      Evento similar: <span id="crisis-year" style="color:var(--text2);">2008</span> — Historia del mercado
+    </div>
+
+    <!-- Decisión del jugador -->
+    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);text-align:center;margin-bottom:10px;letter-spacing:.06em;">
+      ¿QUÉ HACES CON TU CARTERA?
+    </div>
+    <div class="crisis-actions">
+      <button class="btn-crisis-hold" onclick="respondToBlackSwan('hold')">
+        💪 MANTENER<br><span style="font-size:11px;font-weight:400;opacity:.7;">+150 XP · Histórico: correcto</span>
+      </button>
+      <button class="btn-crisis-sell" onclick="respondToBlackSwan('sell')">
+        📉 VENDER TODO<br><span style="font-size:11px;font-weight:400;opacity:.7;">Realiza pérdidas ahora</span>
+      </button>
+    </div>
+
+    <!-- Panel de resultado (se muestra tras decidir) -->
+    <div class="crisis-outcome" id="crisis-outcome"></div>
+  </div>
+</div>
+
+<!-- Dividend popup container -->
+<!-- ══════════════════════════════════════════════════════
+     MODULE: PM — Paywall Modal
+     Abierto por PM_showPaywall(trigger).
+     CTA "Probar Premium" llama upgradeToPremium() (Stripe-ready).
+     Eliminar sin romper: borrar este bloque + PM module en script.js
+════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="m-paywall">
+  <div class="modal pm-paywall-modal" style="max-width:380px;text-align:center;">
+
+    <!-- Icono animado -->
+    <div class="pm-crown">✦</div>
+
+    <!-- Título dinámico — rellenado por PM_showPaywall() -->
+    <div class="pm-pw-title" id="pm-paywall-title">Desbloquea tu crecimiento financiero</div>
+    <div class="pm-pw-sub"   id="pm-paywall-sub">Accede a FinLearn Elite y multiplica tu progreso.</div>
+    <div class="pm-pw-ctx"   id="pm-paywall-ctx"></div>
+
+    <!-- Beneficios (mismos que m-premium-saas, para no contradecir en el siguiente paso) -->
+    <ul class="pm-benefits">
+      <li><span class="pm-check">✓</span><span>♾️ <strong>Fichas ilimitadas</strong> — falla y sigue al momento</span></li>
+      <li><span class="pm-check">✓</span><span>🤖 <strong>FinAI Coach</strong> sobre tus números reales</span></li>
+      <li><span class="pm-check">✓</span><span>🗺️ Plan de acción <strong>personalizado</strong></span></li>
+      <li><span class="pm-check">✓</span><span>⚡ <strong>8 Escenarios</strong> de reto financiero</span></li>
+      <li><span class="pm-check">✓</span><span>👑 Cofres <strong>Oro y Legendario</strong> garantizados</span></li>
+    </ul>
+
+    <div class="pm-social-proof">
+      Sin esperas para reintentar y con el coach mirando <strong>tus números</strong>
+    </div>
+
+    <!-- CTAs -->
+    <button class="btn btn-primary btn-block pm-cta-btn" onclick="upgradeToPremium()">
+      ✦ Ver planes Elite →
+    </button>
+    <button class="btn btn-ghost btn-sm pm-later-btn" onclick="closeModal('m-paywall')" style="margin-top:8px;">
+      Más tarde
+    </button>
+
+    <!-- Plan actual -->
+    <div class="pm-current-plan">
+      Plan actual: <strong>Gratuito</strong> · Módulos ilimitados
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODULE: GR_2 — Registro ligero (sin backend)
+     Abierto por GR_openRegister(). Email opcional.
+     Eliminar: borrar este bloque + GR_2 en script.js
+════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="m-register">
+  <div class="modal gr-register-modal" style="max-width:360px;text-align:center;">
+    <div class="gr-reg-icon">🌱</div>
+    <div class="gr-reg-title">Guarda tu progreso</div>
+    <div class="gr-reg-sub">
+      Tu email nos permite recordarte cuando tu racha esté en riesgo.<br>
+      <strong>100% opcional</strong> — puedes continuar sin registrarte.
+    </div>
+
+    <div class="gr-reg-field">
+      <label class="gr-reg-label" for="gr-reg-email">Email (opcional)</label>
+      <input
+        type="email"
+        id="gr-reg-email"
+        class="gr-reg-input"
+        placeholder="tu@email.com"
+        autocomplete="email"
+        inputmode="email">
+      <div id="gr-reg-error" class="gr-reg-error" style="display:none;"></div>
+    </div>
+
+    <button class="btn btn-primary btn-block gr-reg-cta" onclick="GR_submitRegister()">
+      Guardar y continuar →
+    </button>
+    <button class="btn btn-ghost btn-sm gr-reg-skip" onclick="GR_skipRegister()">
+      Omitir · Continuar como invitado
+    </button>
+
+    <div class="gr-reg-privacy">
+      🔒 Tu email se guarda solo en este dispositivo. Sin spam, sin compartir.
+    </div>
+  </div>
+</div>
+
+<div id="dividend-popups"></div>
+
+<!-- Toast stack — required for toast() function -->
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODULE: RPG — Logros y pantalla de nivel up
+     Eliminar: borrar estos dos divs + RPG block en script.js
+════════════════════════════════════════════════════════ -->
+
+<!-- Stack de logros (esquina superior derecha, sobre los toasts) -->
+<div id="rpg-ach-stack"></div>
+
+<!-- Overlay de Level Up (cubre toda la pantalla brevemente) -->
+<div id="rpg-levelup-overlay"></div>
+
+<!-- Confetti -->
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+
+<!-- ══ BANNER PWA — Install prompt (hidden by default) ══ -->
+<div id="pwa-install-banner" style="display:none;" class="pwa-install-banner">
+  <span class="pwa-banner-icon">📱</span>
+  <span class="pwa-banner-text">Instala FinLearn en tu inicio para una mejor experiencia</span>
+  <button class="pwa-banner-btn" onclick="PWA_triggerInstall()">Instalar</button>
+  <button class="pwa-banner-close" onclick="PWA_dismissBanner()">✕</button>
+</div>
+
+<!-- ══ MODAL: SAAS PREMIUM — Pasarela de pago simulada ══ -->
+<div class="modal-bg" id="m-premium-saas">
+  <div class="modal saas-modal" style="max-width:400px;text-align:center;">
+
+    <!-- ── ESTADO 1: Plan selector ── -->
+    <div id="saas-step-plan">
+      <button class="modal-close" onclick="closeModal('m-premium-saas')">✕</button>
+      <div class="saas-badge">✦ ELITE</div>
+      <div class="saas-title">Desbloquea FinLearn<br>Elite</div>
+      <div class="saas-sub">Más herramientas y más ayuda para entender y ordenar tu dinero.</div>
+
+      <!-- Plan cards -->
+      <div class="saas-plans">
+        <div class="saas-plan" id="plan-monthly" onclick="SAAS_selectPlan('monthly')" data-plan="monthly">
+          <div class="saas-plan-period">Mensual</div>
+          <div class="saas-plan-price">7,99<span class="saas-plan-currency">€</span><span class="saas-plan-unit">/mes</span></div>
+          <div class="saas-plan-note">Cancela cuando quieras</div>
+        </div>
+        <div class="saas-plan saas-plan-recommended saas-plan-active" id="plan-annual" onclick="SAAS_selectPlan('annual')" data-plan="annual">
+          <div class="saas-plan-badge-top">MEJOR VALOR · −40%</div>
+          <div class="saas-plan-period">Anual</div>
+          <div class="saas-plan-price">4,83<span class="saas-plan-currency">€</span><span class="saas-plan-unit">/mes</span></div>
+          <div class="saas-plan-note">57,99€/año · Ahorra 38€</div>
+        </div>
+      </div>
+
+      <!-- Benefits -->
+      <ul class="saas-benefits">
+        <li><span class="saas-check">✓</span><span>♾️ <strong>Fichas ilimitadas</strong> — falla y sigue al momento</span></li>
+        <li><span class="saas-check">✓</span><span>🤖 <strong>FinAI Coach ilimitado</strong> sobre tus números reales (gratis: 3 preguntas al día)</span></li>
+        <li><span class="saas-check">✓</span><span>🗺️ Plan de acción <strong>personalizado</strong></span></li>
+        <li><span class="saas-check">✓</span><span>📈 Tu <strong>proyección a 20 años</strong> con tus datos reales</span></li>
+        <li><span class="saas-check">✓</span><span>📄 <strong>Tu nómina explicada</strong>: los 12 datos, si cuadra y si te retienen bien</span></li>
+        <li><span class="saas-check">✓</span><span>⚡ <strong>8 Escenarios</strong> de reto financiero</span></li>
+        <li><span class="saas-check">✓</span><span>👑 Cofres <strong>Oro y Legendario</strong> garantizados</span></li>
+      </ul>
+
+      <!-- Lo que sigue siendo gratis: deja claro que el plan no recorta lo básico -->
+      <div class="saas-social-strip">
+        <span>Los 187 módulos, los simuladores y tu patrimonio real <strong>son gratis siempre</strong></span>
+      </div>
+
+      <!-- Votación honesta: lo que aún NO existe, marcado como tal -->
+      <div class="saas-vote" style="text-align:left;margin:12px 0;padding:12px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:2px;">🗳️ Próximamente: tú decides qué hacemos primero</div>
+        <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">Todavía no existen. Toca lo que más te serviría.</div>
+        <div id="saas-vote-opts" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <!-- Condiciones: precio, renovación y desistimiento (consumidores, contenido digital) -->
+      <div style="font-size:11px;line-height:1.5;color:var(--text2);margin:10px 0 6px;text-align:left;">Precios con IVA incluido.</div>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;font-size:12px;line-height:1.45;color:var(--text2);text-align:left;cursor:pointer;">
+        <input type="checkbox" id="saas-consent" style="margin-top:3px;flex-shrink:0;accent-color:var(--accent);">
+        <span>He leído los <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">Términos y la Política de Privacidad</a>. Solicito el <strong>acceso inmediato</strong> a FinLearn Elite y entiendo que, una vez empezado, <strong>pierdo el derecho de desistimiento</strong> de 14 días.</span>
+      </label>
+      <!-- CTA -->
+      <button class="btn saas-cta-btn btn-block" onclick="SAAS_startPayment()">
+        <span id="saas-cta-label">Activar Elite — Empezar ahora →</span>
+      </button>
+      <div class="saas-guarantee">🔒 Pago gestionado por Stripe · Cancela cuando quieras</div>
+      <div class="saas-renewal" style="font-size:11px;line-height:1.5;color:var(--text2);margin-top:8px;">La suscripción se renueva sola cada mes o cada año al mismo precio hasta que la canceles. Puedes cancelar en cualquier momento desde tu cuenta (menú de cuenta → Gestionar suscripción) y conservas Elite hasta el final del periodo ya pagado.</div>
+    </div>
+
+    <!-- ── ESTADO 2: Spinner de pago ── -->
+    <div id="saas-step-loading" style="display:none;">
+      <div class="saas-spinner-wrap">
+        <div class="saas-spinner"></div>
+        <div class="saas-loading-title">Procesando pago seguro</div>
+        <div class="saas-loading-sub" id="saas-loading-msg">Conectando con pasarela de pago segura...</div>
+        <div class="saas-loading-badges">
+          <span class="saas-sec-badge">🔒 Conexión segura</span>
+          <span class="saas-sec-badge">🛡️ Procesado por Stripe</span>
+          <span class="saas-sec-badge">✅ 3D Secure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ESTADO 3: Éxito confirmado ── -->
+    <div id="saas-step-success" style="display:none;">
+      <div class="saas-success-icon">✦</div>
+      <div class="saas-success-title">¡Bienvenido a Elite!</div>
+      <div class="saas-success-sub">Tu cuenta ha sido elevada a nivel <strong>Elite</strong>.<br>Acceso ilimitado activado.</div>
+      <div class="saas-success-details" id="saas-success-details">
+        <div class="ssd-row"><span>Plan</span><strong id="saas-plan-name">Elite Anual</strong></div>
+        <div class="ssd-row"><span>Estado</span><strong style="color:var(--accent);">✅ Activo</strong></div>
+        <div class="ssd-row"><span>Próxima factura</span><strong id="saas-next-bill">—</strong></div>
+      </div>
+      <button class="btn saas-cta-btn btn-block" onclick="SAAS_confirmSuccess()">
+        🚀 Explorar mi cuenta Elite
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MODAL: B2B — FinLearn for Business ══ -->
+<div class="modal-bg" id="m-b2b">
+  <div class="modal b2b-modal" style="max-width:400px;">
+    <button class="modal-close" onclick="closeModal('m-b2b')">✕</button>
+
+    <!-- Header -->
+    <div class="b2b-header">
+      <div class="b2b-logo-row">
+        <span class="b2b-logo-icon">🏢</span>
+        <span class="b2b-logo-txt">FinLearn <strong>for Business</strong></span>
+      </div>
+      <div class="b2b-tagline">Educación financiera de empresa.</div>
+    </div>
+
+    <!-- Form — step 1 -->
+    <div id="b2b-step-form">
+      <div class="b2b-subtitle">Solicitar demo personalizada</div>
+      <div class="b2b-field">
+        <label class="b2b-label">Nombre completo</label>
+        <input type="text" class="b2b-input" id="b2b-name" placeholder="María García" autocomplete="name">
+      </div>
+      <div class="b2b-field">
+        <label class="b2b-label">Empresa</label>
+        <input type="text" class="b2b-input" id="b2b-company" placeholder="Empresa S.L." autocomplete="organization">
+      </div>
+      <div class="b2b-field">
+        <label class="b2b-label">Tu cargo</label>
+        <input type="text" class="b2b-input" id="b2b-role" placeholder="Directora de RRHH" autocomplete="organization-title">
+      </div>
+      <div class="b2b-field">
+        <label class="b2b-label">Tamaño del equipo</label>
+        <select class="b2b-input b2b-select" id="b2b-size">
+          <option value="">Selecciona...</option>
+          <option value="1-10">1–10 empleados</option>
+          <option value="11-50">11–50 empleados</option>
+          <option value="51-200">51–200 empleados</option>
+          <option value="200+">Más de 200</option>
+        </select>
+      </div>
+      <button class="btn b2b-submit-btn btn-block" onclick="B2B_submitForm()">
+        Solicitar demo gratuita →
+      </button>
+      <div class="b2b-privacy">🔒 Tus datos se usan solo para preparar tu demo. Sin spam.</div>
+    </div>
+
+    <!-- Success — step 2 -->
+    <div id="b2b-step-success" style="display:none;">
+      <div class="b2b-success-icon">🎯</div>
+      <div class="b2b-success-title">¡Demo solicitada!</div>
+      <div class="b2b-success-body">
+        Gracias, <strong id="b2b-success-name">María</strong>. Nuestro equipo de
+        soluciones empresariales te contactará en <strong>menos de 24 horas</strong>
+        para preparar una demo adaptada a <strong id="b2b-success-company">tu empresa</strong>.
+      </div>
+      <div class="b2b-success-next">
+        <div class="b2b-next-item"><span class="b2b-next-icon">📞</span><span>Llamada de descubrimiento (30 min)</span></div>
+        <div class="b2b-next-item"><span class="b2b-next-icon">🎨</span><span>Demo personalizada con tus datos</span></div>
+        <div class="b2b-next-item"><span class="b2b-next-icon">📄</span><span>Propuesta a medida sin compromiso</span></div>
+      </div>
+      <button class="btn b2b-submit-btn btn-block" onclick="closeModal('m-b2b')">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ★ CANVAS OCULTO: Generación dinámica de certificado PNG -->
+<canvas id="cert-canvas" width="1200" height="800" style="display:none;position:absolute;left:-9999px;top:-9999px;" aria-hidden="true"></canvas>
+
+<!-- ★ MODAL: Descarga de Certificado Oficial -->
+<div class="modal-bg" id="m-dyncert">
+  <div class="modal modal-cert-preview">
+    <button class="modal-close" onclick="closeModal('m-dyncert')">✕</button>
+    <div class="dyncert-header">
+      <div class="dyncert-icon">📜</div>
+      <div class="dyncert-title">Certificado Oficial</div>
+      <div class="dyncert-sub">Maestro Financiero — FinLearn</div>
+    </div>
+    <div class="dyncert-preview-wrap">
+      <img id="cert-preview-img" class="dyncert-img" src="" alt="Certificado">
+      <div class="dyncert-loading" id="dyncert-loading">
+        <div class="dyncert-spinner"></div>
+        <span>Generando…</span>
+      </div>
+    </div>
+    <div class="dyncert-actions">
+      <a id="cert-download-link" class="btn btn-primary btn-block" download="FinLearn_Certificado_Maestro.png">
+        ⬇️ Descargar PNG
+      </a>
+      <button class="btn btn-ghost btn-block btn-sm" onclick="closeModal('m-dyncert')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ AUDIO: Música Lo-Fi ambiental de fondo ══
+     Reemplaza la URL con cualquier archivo .mp3/.ogg Lo-Fi.
+     Sugerencias gratuitas:
+       • https://www.bensound.com/royalty-free-music/track/relaxing
+       • Pixabay.com → "lofi" → filtro "Free Download"
+       • GitHub: chillhop-music/releases
+     La música arranca tras el primer clic del usuario (política autoplay).
+-->
+<audio id="bg-music" loop preload="none"></audio>
+
+<!-- Chart.js — gráfica de mercado en tiempo real -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<!-- Módulos ES — el navegador resuelve el grafo de imports automáticamente -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
+<script src="app-data.js?v=2.11.0"></script>
+<script src="app-data-m.js?v=2.11.0"></script>
+<script src="app-data2.js?v=2.15.0"></script>
+<script src="app-data2-m.js?v=2.16.0"></script>
+<script src="app-state.js?v=2.20.1"></script>
+<script src="app-supabase.js?v=2.12.1"></script>
+<script src="app-ui.js?v=2.19.0"></script>
+<script src="app-uiB.js?v=2.19.0"></script>
+<script src="app-ui2.js?v=2.14.0"></script>
+<script src="app-ui2B.js?v=2.17.0"></script>
+<script src="app-game.js?v=2.19.1"></script>
+<script src="app-game2.js?v=2.9.0"></script>
+<script src="app-tools.js?v=2.21.1"></script>
+<script src="app-toolsB.js?v=2.6.0"></script>
+<script src="app-toolsC.js?v=2.13.1"></script>
+<script src="app-tools2.js?v=2.7.0"></script>
+<script src="app-tools2B.js?v=2.14.1"></script>
+<script src="app-tools2C.js?v=2.11.0"></script>
+<script src="app-tools3.js?v=2.11.0"></script>
+<script src="app-tools3B.js?v=2.13.0"></script>
+<script src="app-boss-weekly.js?v=1.1.0"></script>
+<script src="app-calc-gate.js?v=1.7.0"></script>
+<script src="app-feedback.js?v=1.0.1"></script>
+<script src="app-extras.js?v=2.14.0"></script>
+<script src="app-extrasB.js?v=2.13.0"></script>
+<script src="app-extras2.js?v=2.8.0"></script>
+<script src="app-extras2B.js?v=2.10.1"></script>
+<script src="app-onboarding.js?v=2.3.0"></script>
+<script src="app-share.js?v=2.4.0"></script>
+<script src="app-simulator.js?v=2.3.0"></script>
+<script src="app-rating.js?v=2.3.0"></script>
+<script src="app-news.js?v=2.6.0"></script>
+<script src="app-push.js?v=2.4.0"></script>
+<script src="app-community.js?v=1.4.0"></script>
+<script src="app-coherencia.js?v=1.1.0"></script>
+<script src="app-mascota.js?v=1.4.0"></script>
+<script src="app-trato.js?v=1.4.0"></script>
+<script src="app-aprende.js?v=1.1.0"></script>
+<script src="app-animaciones.js?v=1.2.0"></script>
+<script src="app-vistosidad.js?v=1.9.0"></script>
+<script src="app-mercado-real.js?v=1.0.1"></script>
+<script src="app-nomina.js?v=1.5.1"></script>
+<script src="app-track.js?v=1.1.0"></script>
+
+
+<!-- ══ MODAL: CAREER ══ -->
+<div class="modal-bg" id="m-career">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-close" onclick="closeModal('m-career')">✕</button>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:36px;margin-bottom:8px;" id="career-current-icon">💼</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;" id="career-current-name">Tu carrera</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px;" id="career-current-salary">—</div>
+      <div style="font-size:11px;color:var(--accent);margin-top:6px;">⚡ <span id="career-player-xp">0 XP</span></div>
+    </div>
+    <div id="career-options-list"></div>
+  </div>
+</div>
+
+
+<!-- ══ TUTORIAL OVERLAY ══════════════════════════════════════ -->
+<div id="tutorial-overlay" style="display:none;">
+  <div class="tut-backdrop"></div>
+  <div class="tut-card" id="tut-card">
+    <div class="tut-step-dots" id="tut-dots"></div>
+    <div class="tut-icon" id="tut-icon">👋</div>
+    <div class="tut-title" id="tut-title">Bienvenido</div>
+    <div class="tut-desc"  id="tut-desc">Descripción</div>
+    <div class="tut-actions">
+      <button class="btn btn-ghost btn-sm" onclick="skipTutorial()">Saltar</button>
+      <button class="btn btn-primary" id="tut-next-btn" onclick="tutorialNext()">Siguiente →</button>
+    </div>
+  </div>
+  <div class="tut-highlight" id="tut-highlight"></div>
+  <div class="tut-arrow"     id="tut-arrow">▲</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: BREAKING NEWS — Noticia económica ficticia
+     Abierto por _showBreakingNewsModal() en app.js
+     Cerrar: _closeBreakingNews()
+════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="m-breaking-news">
+  <div class="modal bn-modal" style="max-width:400px;padding:0;overflow:hidden;">
+
+    <!-- Header "Breaking" -->
+    <div class="bn-top-bar">
+      <div class="bn-live-badge">🔴 EN DIRECTO</div>
+      <div class="bn-source">FinLearn Markets</div>
+      <button class="modal-close" style="position:static;color:#fff;opacity:.7;" onclick="_closeBreakingNews()">✕</button>
+    </div>
+
+    <!-- Cuerpo noticia -->
+    <div style="padding:18px 20px 14px;">
+      <div class="bn-icon-wrap">
+        <span id="bn-icon" style="font-size:36px;">📰</span>
+      </div>
+      <div class="bn-headline" id="bn-headline">Noticia económica</div>
+      <div class="bn-body-text" id="bn-body">Descripción de la noticia.</div>
+
+      <!-- Impacto en cartera + sector -->
+      <div class="bn-meta-row">
+        <div class="bn-meta-box">
+          <div class="bn-meta-lab">Sector afectado</div>
+          <div class="bn-meta-val" id="bn-sector-tag">—</div>
+        </div>
+        <div class="bn-meta-box">
+          <div class="bn-meta-lab">Impacto en tu cartera</div>
+          <div class="bn-meta-val" id="bn-impact-val" style="color:#00e5a0;">—</div>
+        </div>
+      </div>
+
+      <!-- Dirección del mercado -->
+      <div id="bn-direction" class="bn-direction bn-dir-up">▲ Positivo para el sector</div>
+      <div id="bn-duration" class="bn-duration">Efecto: 4 días de juego</div>
+
+      <!-- Tip FinAI educativo -->
+      <div class="bn-finai-wrap">
+        <div class="bn-finai-header"><span>🤖 FinAI explica</span></div>
+        <div class="bn-finai-tip" id="bn-finai-tip">Analizando impacto…</div>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="_closeBreakingNews()">
+        Entendido — Ver impacto en cartera →
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     F25 — TRACKER DE PATRIMONIO REAL
+══════════════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="m-real-patrimony">
+  <div class="modal rpt-modal">
+    <button class="modal-close" onclick="F25_close()">✕</button>
+
+    <!-- Header -->
+    <div class="rpt-header">
+      <div class="rpt-title-row">
+        <span class="rpt-icon">🏦</span>
+        <div>
+          <div class="rpt-title">Mi Patrimonio Real</div>
+          <div class="rpt-sub" id="rpt-last-update">Nunca actualizado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="rpt-tabs">
+      <button class="rpt-tab active" id="rpt-tab-assets" onclick="F25_tab('assets')">💰 Activos</button>
+      <button class="rpt-tab" id="rpt-tab-debts"  onclick="F25_tab('debts')">💳 Deudas</button>
+      <button class="rpt-tab" id="rpt-tab-summary" onclick="F25_tab('summary')">📊 Resumen</button>
+    </div>
+
+    <!-- PANEL: Activos -->
+    <div class="rpt-panel active" id="rpt-panel-assets">
+      <div class="rpt-section-label">¿Qué tienes?</div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🏧</span> Cuenta corriente / ahorros</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-checking" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">📈</span> Fondos de inversión / ETFs</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-funds" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🏢</span> Acciones individuales</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-stocks" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🏠</span> Inmuebles (valor estimado)</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-property" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🌅</span> Plan de pensiones</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-pension" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">📦</span> Otros activos</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-other" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <!-- Live mini-preview -->
+      <div class="rpt-live-preview">
+        <div class="rpt-lp-row">
+          <span>Total activos</span>
+          <span class="rpt-lp-val g" id="rpt-total-assets">€0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="F25_tab('debts')" style="margin-top:12px;">
+        Ver deudas →
+      </button>
+    </div>
+
+    <!-- PANEL: Deudas -->
+    <div class="rpt-panel" id="rpt-panel-debts">
+      <div class="rpt-section-label">¿Qué debes?</div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🏠</span> Hipoteca (saldo pendiente)</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-mortgage" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">🚗</span> Préstamos (coche, personal…)</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-loans" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <div class="rpt-field">
+        <label class="rpt-label"><span class="rpt-lico">💳</span> Tarjetas de crédito</label>
+        <div class="rpt-input-row">
+          <span class="rpt-prefix">€</span>
+          <input class="rpt-input" type="number" id="rpt-cards" placeholder="0" min="0" oninput="F25_liveUpdate()">
+        </div>
+      </div>
+
+      <!-- Live deuda preview -->
+      <div class="rpt-live-preview">
+        <div class="rpt-lp-row">
+          <span>Total deudas</span>
+          <span class="rpt-lp-val r" id="rpt-total-debts">€0</span>
+        </div>
+        <div class="rpt-lp-divider"></div>
+        <div class="rpt-lp-row rpt-lp-big">
+          <span>Patrimonio neto</span>
+          <span class="rpt-lp-val" id="rpt-net-preview">€0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="F25_save()" style="margin-top:12px;" id="rpt-save-btn">
+        💾 Guardar y ver análisis →
+      </button>
+      <div class="rpt-privacy-note">🔒 Se guardan en tu dispositivo y, si tienes cuenta, se sincronizan de forma segura y cifrada en la nube — nunca se comparten con terceros.</div>
+    </div>
+
+    <!-- PANEL: Resumen / Análisis -->
+    <div class="rpt-panel" id="rpt-panel-summary">
+      <div class="rpt-summary-net" id="rpt-summary-net">
+        <div class="rpt-sn-label">Patrimonio neto real</div>
+        <div class="rpt-sn-amount" id="rpt-sn-amount">€0</div>
+        <div class="rpt-sn-date" id="rpt-sn-date"></div>
+      </div>
+
+      <!-- Evolución del patrimonio real a lo largo del tiempo -->
+      <div class="rpt-history-card" id="rpt-history-card"></div>
+
+      <!-- Breakdown barras -->
+      <div class="rpt-breakdown" id="rpt-breakdown"></div>
+
+      <!-- Score de salud real -->
+      <div class="rpt-health-card" id="rpt-health-card"></div>
+
+      <!-- Comparación simulado vs real -->
+      <div class="rpt-compare-card" id="rpt-compare-card"></div>
+
+      <!-- Recomendación personalizada -->
+      <div class="rpt-advice-card" id="rpt-advice-card"></div>
+
+      <div class="rpt-action-row">
+        <button class="btn btn-ghost btn-sm" onclick="F25_tab('assets')" style="flex:1;">✏️ Editar</button>
+        <button class="btn btn-primary btn-sm" onclick="F25_close()" style="flex:1;">✓ Cerrar</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- F26 — MODAL COMPARTIR TARJETA ──────────────────────────── -->
+<div id="f26-share-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0d1220;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:24px;max-width:420px;width:100%;position:relative;">
+    <button onclick="F26_closeModal()" style="position:absolute;top:12px;right:12px;background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;">✕</button>
+    <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;text-align:center;">📸 Comparte tu logro</div>
+    <div id="f26-canvas-preview" style="margin-bottom:16px;border-radius:12px;overflow:hidden;"></div>
+    <button id="f26-share-btn" class="btn btn-primary btn-block">📤 Compartir imagen</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: BOSS BATTLE
+════════════════════════════════════════════════════════ -->
+<div id="boss-modal" class="boss-modal-overlay">
+  <!-- Contenido inyectado dinámicamente por BOSS_renderIntro / BOSS_renderQuestion / BOSS_showResult -->
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: FINANCIAL PERSONALITY TEST
+════════════════════════════════════════════════════════ -->
+<div id="personality-modal" class="pers-modal-overlay">
+  <!-- Contenido inyectado dinámicamente por PERS_renderQuestion / PERS_showResult -->
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: CERTIFICADO DE RAMA (Canvas + compartir)
+════════════════════════════════════════════════════════ -->
+<div id="cert-branch-modal" class="certb-modal-overlay">
+  <!-- Contenido inyectado dinámicamente por CERT_openBranch -->
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: AVISO LEGAL
+════════════════════════════════════════════════════════ -->
+<div id="m-legal" class="modal-overlay" style="display:none;z-index:99998;">
+  <div style="background:#0d1220;border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px 24px;max-width:460px;width:92%;max-height:82vh;overflow-y:auto;">
+    <div style="font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Syne',sans-serif;">📋 Aviso Legal</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:20px;">
+      <p>FinLearn es una aplicación de <strong style="color:#fff">educación financiera</strong>. Todo el contenido tiene carácter exclusivamente didáctico.</p>
+      <p style="margin-top:12px;"><strong style="color:#fff">No somos asesores financieros.</strong> Nada en esta app constituye asesoramiento de inversión, recomendación financiera personalizada ni consejo legal.</p>
+      <p style="margin-top:12px;">Los simuladores y rentabilidades son ficticios. <strong style="color:#fff">Toda inversión conlleva riesgos</strong>, incluida la posible pérdida del capital. Consulta un profesional antes de invertir.</p>
+    </div>
+    <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;cursor:pointer;font-size:13px;color:var(--text2);">
+      <input type="checkbox" id="legal-check" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--accent);">
+      He leído y entiendo que FinLearn es educativa, no un servicio de asesoría financiera.
+    </label>
+    <button onclick="_acceptLegal()" id="legal-accept-btn" style="width:100%;padding:16px;border-radius:14px;background:var(--accent);border:none;color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;cursor:pointer;">Entendido, ¡a aprender! 🎓</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL: CERTIFICADO DE RAMA
+════════════════════════════════════════════════════════ -->
