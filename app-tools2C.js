@@ -341,7 +341,7 @@ const DUEL = (() => {
     let encoded;
     try { encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
     catch (_) { encoded = btoa(JSON.stringify(payload)); }
-    const link = window.location.origin + window.location.pathname + '?duel=' + encoded;
+    const link = FL_URL + '/?duel=' + encoded;
 
     const modal = document.getElementById('m-duel');
     if (!modal) return;

@@ -980,7 +980,7 @@ function shareCharCard() {
   const completed = (S.completedMods || []).length;
   const achs      = (S.unlockedAchs || []).length;
 
-  const text = `🏆 Mi carta de personaje en FinLearn\n\n👤 ${name} — ${titleData.icon} ${titleData.title}\n⚡ ${(S.xp||0).toLocaleString('es')} XP · 🔥 ${streak} días de racha\n📚 ${completed} módulos completados · 🏅 ${achs} logros\n\n¡Aprende finanzas reales y compite conmigo! → ${window.location.origin}`;
+  const text = `🏆 Mi carta de personaje en FinLearn\n\n👤 ${name} — ${titleData.icon} ${titleData.title}\n⚡ ${(S.xp||0).toLocaleString('es')} XP · 🔥 ${streak} días de racha\n📚 ${completed} módulos completados · 🏅 ${achs} logros\n\n¡Aprende finanzas reales y compite conmigo! → ${FL_URL}`;
 
   if (navigator.share) {
     navigator.share({ title: 'Mi carta FinLearn', text }).catch(() => {});
@@ -1137,7 +1137,7 @@ function answerDCA(chosen, correct, explanation) {
 function shareDCA() {
   var streak = (typeof S !== 'undefined' && S.streak) || 0;
   var text = '🎯 He completado el reto financiero del día en FinLearn. Llevo ' + streak + (streak === 1 ? ' día' : ' días') + ' de racha. ¡Aprende finanzas en 1 minuto al día!';
-  var url = window.location.origin;
+  var url = FL_URL;
   if (navigator.share) {
     navigator.share({ title: 'FinLearn — Reto diario', text: text, url: url }).catch(function() {});
   } else if (navigator.clipboard) {

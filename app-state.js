@@ -4,6 +4,10 @@
 var FL_API = /(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)
   ? '' : 'https://finlearn-api.ia-pablo-agencia.workers.dev';
 
+// Enlace que se comparte (invitaciones, logros, duelos): siempre el que no bloquea LaLiga,
+// aunque la app se haya abierto desde finlearn.pages.dev.
+var FL_URL = 'https://finlearn.creskio.com';
+
 // ═══ STATE — Core ═══
 /* ══════════════════════════════════════════════════════════════════
    state-core.js — Núcleo del Estado FinLearn

@@ -4,7 +4,7 @@
    versión), Cache First para fuentes y assets binarios.
    ══════════════════════════════════════════════════════════════════ */
 
-const CACHE_NAME  = 'finlearn-v2.78.0';
+const CACHE_NAME  = 'finlearn-v2.79.0';
 const OFFLINE_URL = 'index.html';
 
 const PRECACHE_ASSETS = [

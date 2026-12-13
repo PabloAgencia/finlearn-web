@@ -133,7 +133,7 @@ function CERT_download(branchId, branchLabel, emoji, color) {
 function CERT_shareBranch(branchId) {
   const branch = F28_BRANCHES.find(b => b.id === branchId);
   if (!branch) return;
-  const text = `🏆 Acabo de completar la rama "${branch.label}" ${branch.emoji} en FinLearn. ${branch.mods.length} módulos dominados. ¿Tú dónde estás? 👉 ${window.location.origin}`;
+  const text = `🏆 Acabo de completar la rama "${branch.label}" ${branch.emoji} en FinLearn. ${branch.mods.length} módulos dominados. ¿Tú dónde estás? 👉 ${FL_URL}`;
   if (navigator.share) {
     navigator.share({ title: 'Certificado FinLearn', text });
   } else if (navigator.clipboard) {

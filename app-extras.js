@@ -913,7 +913,7 @@ function F48_showReview(prev, cur) {
 }
 
 function F48_shareWeek(xpGained, modsWeek, streak) {
-  const text = `Mi semana en FinLearn 💰\n+${xpGained} XP ganados\n📚 ${modsWeek} módulos completados\n🔥 ${streak} ${streak === 1 ? "día" : "días"} de racha\n¿Y la tuya? ${window.location.origin}`;
+  const text = `Mi semana en FinLearn 💰\n+${xpGained} XP ganados\n📚 ${modsWeek} módulos completados\n🔥 ${streak} ${streak === 1 ? "día" : "días"} de racha\n¿Y la tuya? ${FL_URL}`;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => toast('📋 Copiado', 'Comparte tu semana financiera.', 't-success'));
   } else {

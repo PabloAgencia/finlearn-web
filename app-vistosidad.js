@@ -721,7 +721,7 @@
     div.addEventListener('click', (e) => {
       if (e.target.closest('.fls-x, #fls-cerrar2')) { cerrar(); return; }
       if (e.target.closest('#fls-compartir')) {
-        const txt = `Mi semana en FinLearn:\n${resumen.join('\n')}\n¿Y la tuya? ${location.origin}/`;
+        const txt = `Mi semana en FinLearn:\n${resumen.join('\n')}\n¿Y la tuya? ${FL_URL}/`;
         if (navigator.share) navigator.share({ title: 'Mi semana en FinLearn', text: txt }).catch(() => {});
         else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => typeof toast === 'function' && toast('📋 Copiado', 'Comparte tu semana', 't-success')).catch(() => {});
         return;

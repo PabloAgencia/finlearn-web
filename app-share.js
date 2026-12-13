@@ -88,7 +88,7 @@ function shareStats() {
       navigator.share({ files: [file], title: 'Mi racha en FinLearn', text: shareText })
         .catch(function() {});
     } else if (navigator.share) {
-      navigator.share({ title: 'Mi racha en FinLearn', text: shareText + ' ' + window.location.origin })
+      navigator.share({ title: 'Mi racha en FinLearn', text: shareText + ' ' + FL_URL })
         .catch(function() {});
     } else {
       var url = URL.createObjectURL(blob);
@@ -118,7 +118,7 @@ function getReferralCode() {
 window.getReferralCode = getReferralCode;
 
 function showReferralSheet() {
-  var shareUrl = location.origin + '/?ref=' + getReferralCode();
+  var shareUrl = FL_URL + '/?ref=' + getReferralCode();
 
   var modal = document.getElementById('m-referral');
   if (!modal) {

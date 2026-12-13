@@ -783,9 +783,9 @@ function _dismissLevelUpOverlay() {
 window._dismissLevelUpOverlay = _dismissLevelUpOverlay;
 
 function _shareLevelUp(level, rankTitle, icon) {
-  var text = '¡Acabo de alcanzar el nivel ' + level + ' en FinLearn! ' + (icon || '🚀') + ' ' + (rankTitle || '') + '\nAprendo finanzas personales gratis → ' + window.location.origin;
+  var text = '¡Acabo de alcanzar el nivel ' + level + ' en FinLearn! ' + (icon || '🚀') + ' ' + (rankTitle || '') + '\nAprendo finanzas personales gratis → ' + FL_URL;
   if (navigator.share) {
-    navigator.share({ title: 'FinLearn · Nivel ' + level + ' 🎉', text: text, url: window.location.origin }).catch(function(){});
+    navigator.share({ title: 'FinLearn · Nivel ' + level + ' 🎉', text: text, url: FL_URL }).catch(function(){});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function() {
       if (typeof toast === 'function') toast('✅ Copiado', 'Pégalo en tus redes sociales', 't-success');
@@ -829,10 +829,10 @@ function toggleFocusMode() {
  */
 function shareCert(platform) {
   const modName = S.currentMod ? S.currentMod.title : 'un módulo';
-  const text = encodeURIComponent(`¡Acabo de completar "${modName}" en FinLearn! 🎓📈 Mejora tus finanzas personales en ${window.location.origin}`);
+  const text = encodeURIComponent(`¡Acabo de completar "${modName}" en FinLearn! 🎓📈 Mejora tus finanzas personales en ${FL_URL}`);
   const urls = {
     twitter:  `https://twitter.com/intent/tweet?text=${text}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.origin)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(FL_URL)}`,
   };
   window.open(urls[platform] || urls.twitter, '_blank');
 }
@@ -844,7 +844,7 @@ function shareCert(platform) {
 function quickShare(platform) {
   const modName = S.currentMod ? S.currentMod.title : 'un módulo';
   const streakTxt = S.streak >= 3 ? ` 🔥 ${S.streak} días de racha.` : '';
-  const text = encodeURIComponent(`Acabo de completar "${modName}" en FinLearn 🚀${streakTxt} ${window.location.origin}`);
+  const text = encodeURIComponent(`Acabo de completar "${modName}" en FinLearn 🚀${streakTxt} ${FL_URL}`);
   const url  = platform === 'whatsapp'
     ? `https://api.whatsapp.com/send?text=${text}`
     : `https://twitter.com/intent/tweet?text=${text}`;
@@ -2368,7 +2368,7 @@ function finishGuide(id, isFirstRead) {
 function _shareGuide(id) {
   const article = GUIDE_ARTICLES.find(a => a.id === id);
   if (!article) return;
-  const text = '📖 Acabo de leer "' + article.title + '" en FinLearn. Aprende finanzas personales gratis 👉 ' + window.location.origin;
+  const text = '📖 Acabo de leer "' + article.title + '" en FinLearn. Aprende finanzas personales gratis 👉 ' + FL_URL;
   if (navigator.share) {
     navigator.share({ title: 'FinLearn — Guía financiera', text }).catch(function() {});
   } else if (navigator.clipboard) {
